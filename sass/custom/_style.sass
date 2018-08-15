@@ -5,7 +5,20 @@
 /*------------------------------------*/
 /* Layout   
 /*------------------------------------*/ 
-
+/*------------------------------------*/
+/*  Section
+/*------------------------------------*/  
+.section-title
+  color: $gray-900
+  font-size: 24px
+  padding: 54px 0
+  &:before
+    +size(50px, 2px)
+    content: ''
+    background-color: $gray-900
+    vertical-align: middle
+    display: inline-block
+    margin-right: 16px
 
 /*------------------------------------*/
 /*  Banner 
@@ -29,3 +42,19 @@
 
 .banner-txt-subtitle
   +font-subtitle()  
+
+.banner-img
+  width: 50%
+  overflow: hidden
+  float: right
+
+.innerPage
+  .banner
+    color: $black
+    height: calc(100vh - 110px)
+  .banner-txt
+    width: 60%
+    padding-right: 154px
+    padding-left: 154px
+  .banner-txt-title
+    margin-bottom: 32px

@@ -9646,18 +9646,26 @@ body {
 .navbar {
   z-index: 999; }
 
+.nav-link {
+  color: #000;
+  font-size: 16px;
+  letter-spacing: 2px;
+  display: inline-block; }
+
+.nav-item:nth-child(1)::before {
+  content: url("../images/icon-navi_item_dot-bk.svg");
+  width: 12px;
+  height: 12px;
+  display: inline-block; }
+
 .header-index {
   width: 100vw;
   height: 110px;
   position: absolute; }
   .header-index .nav-link {
-    color: #fff;
-    display: inline-block; }
+    color: #fff; }
   .header-index .nav-item:nth-child(1)::before {
-    content: url("../images/icon-navi_item_dot.svg");
-    width: 13px;
-    height: 13px;
-    display: inline-block; }
+    content: url("../images/icon-navi_item_dot.svg"); }
 
 .navbar-collapse {
   -webkit-box-orient: horizontal;
@@ -9672,6 +9680,22 @@ body {
 /*------------------------------------*/
 /* Layout */
 /*------------------------------------*/
+/*------------------------------------*/
+/*  Section */
+/*------------------------------------*/
+.section-title {
+  color: #212529;
+  font-size: 24px;
+  padding: 54px 0; }
+  .section-title:before {
+    width: 50px;
+    height: 2px;
+    content: '';
+    background-color: #212529;
+    vertical-align: middle;
+    display: inline-block;
+    margin-right: 16px; }
+
 /*------------------------------------*/
 /*  Banner */
 /*------------------------------------*/
@@ -9691,10 +9715,28 @@ body {
   z-index: 1; }
 
 .banner-txt-title {
-  letter-spacing: 8px;
+  letter-spacing: 4px;
   text-transform: uppercase;
   margin-bottom: 64px; }
 
 .banner-txt-subtitle {
+  line-height: 1.6;
   letter-spacing: 2px;
   font-weight: 300; }
+
+.banner-img {
+  width: 50%;
+  overflow: hidden;
+  float: right; }
+
+.innerPage .banner {
+  color: #000;
+  height: calc(100vh - 110px); }
+
+.innerPage .banner-txt {
+  width: 60%;
+  padding-right: 154px;
+  padding-left: 154px; }
+
+.innerPage .banner-txt-title {
+  margin-bottom: 32px; }
