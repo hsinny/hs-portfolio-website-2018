@@ -5,3 +5,27 @@
 /*------------------------------------*/
 /* Layout   
 /*------------------------------------*/ 
+
+
+/*------------------------------------*/
+/*  Banner 
+/*------------------------------------*/  
+.banner 
+  height: 100vh
+  color: $gray-100
+  overflow: hidden
+  position: relative
+
+.banner-txt
+  margin: 0 auto
+  position: absolute
+  top: 50%
+  transform: translateY(-50%)
+  z-index: 1
+
+.banner-txt-title
+  +font-title() 
+  margin-bottom: 64px
+
+.banner-txt-subtitle
+  +font-subtitle()  

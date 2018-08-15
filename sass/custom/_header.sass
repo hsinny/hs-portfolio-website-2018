@@ -1,3 +1,23 @@
 /*------------------------------------*/
 /* Header 
 /*------------------------------------*/   
+
+.navbar
+  z-index: 999
+  
+// index.html
+.header-index
+  +size(100vw, 110px)
+  position: absolute
+  .nav-link
+    color: $white
+    display: inline-block
+  .nav-item 
+    &:nth-child(1)
+      &::before
+        content: url('../images/icon-navi_item_dot.svg') 
+        +size(13px)
+        display: inline-block
+
+.navbar-collapse
+  flex-direction: row-reverse
