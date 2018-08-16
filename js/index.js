@@ -52,12 +52,12 @@ $(document).ready(function () {
   }
 
   var speed = 200;
-  var delay = $('.index .banner-txt-title').text().length * speed + speed * 3; // 計算第一個Typing Effact 完成要花費的時間
-  typeEffect($('.index .banner-txt-title'), speed);
+  var delay = $('#typing-title').text().length * speed + speed * 3; // 計算第一個Typing Effact 完成要花費的時間
+  typeEffect($('#typing-title'), speed);
 
   setTimeout(function () {
-    $('.index .banner-txt-subtitle').css('display', 'inline-block');
-    typeEffect($('.index .banner-txt-subtitle'), speed);
+    $('#typing-subtitle').css('display', 'inline-block');
+    typeEffect($('#typing-subtitle'), speed);
   }, delay);
 
 

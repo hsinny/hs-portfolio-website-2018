@@ -170,3 +170,38 @@ a.work-list-item
   .work 
     .work-list 
       width: 100%
+
+
+/*------------------------------------*/
+/*  Animation
+/*------------------------------------*/ 
+
+// Typing Effect 
+.index
+  .banner-txt
+    .banner-txt-title
+      &:after
+        content: ''
+        +size(1px, 60px)
+        background-color: $gray-100
+        display: inline-block
+        margin-left: 16px
+        animation: caret 0.5s steps(1) infinite
+      &.finish:after
+        display: none
+    .banner-txt-subtitle
+      display: none
+      &:after
+        content: ''
+        +size(1px, 20px)
+        background-color: $gray-100
+        display: inline-block
+        margin-left: 16px
+        animation: caret 1s steps(1) infinite
+
+// 插入符號
+@keyframes caret
+  0%
+    background-color: transparent
+  50%
+    background-color: $gray-100

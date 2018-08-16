@@ -9893,3 +9893,43 @@ a.work-list-item {
 @media (max-width: 639px) {
   .work .work-list {
     width: 100%; } }
+
+/*------------------------------------*/
+/*  Animation */
+/*------------------------------------*/
+.index .banner-txt .banner-txt-title:after {
+  content: '';
+  width: 1px;
+  height: 60px;
+  background-color: #f8f9fa;
+  display: inline-block;
+  margin-left: 16px;
+  -webkit-animation: caret 0.5s steps(1) infinite;
+  animation: caret 0.5s steps(1) infinite; }
+
+.index .banner-txt .banner-txt-title.finish:after {
+  display: none; }
+
+.index .banner-txt .banner-txt-subtitle {
+  display: none; }
+  .index .banner-txt .banner-txt-subtitle:after {
+    content: '';
+    width: 1px;
+    height: 20px;
+    background-color: #f8f9fa;
+    display: inline-block;
+    margin-left: 16px;
+    -webkit-animation: caret 1s steps(1) infinite;
+    animation: caret 1s steps(1) infinite; }
+
+@-webkit-keyframes caret {
+  0% {
+    background-color: transparent; }
+  50% {
+    background-color: #f8f9fa; } }
+
+@keyframes caret {
+  0% {
+    background-color: transparent; }
+  50% {
+    background-color: #f8f9fa; } }
