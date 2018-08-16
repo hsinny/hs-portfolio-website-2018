@@ -67,17 +67,14 @@
 /*------------------------------------*/
 /*  Index Works   
 /*------------------------------------*/  
-
 // 作品項目  
-ul.work
+.work            // ul
+  display: flex
+  flex-wrap: wrap
   padding: 0     // 清除 ul 預設樣式
   margin: 0      // 清除 ul 預設樣式
   margin-bottom: 30px
-
-.work
-  display: flex
-  flex-wrap: wrap
-  .work-list
+  .work-list     // li
     width: 25%   // 一列4個
     height: 100%
     border-right: 1px solid $gray-500 

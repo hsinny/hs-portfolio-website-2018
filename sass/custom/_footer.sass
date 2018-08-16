@@ -1,3 +1,41 @@
 /*------------------------------------*/
 /* Footer   
 /*------------------------------------*/   
+.footer
+  +color($gray-500, $gray-900)
+  .footer-link       // ul
+    padding: 0       // 清除 ul 預設樣式
+    margin: 0        // 清除 ul 預設樣式
+    text-align: right
+    border-top: 1px solid $gray-500 
+    border-bottom: 1px solid $gray-500 
+  .footer-link-icon
+    width: 58px
+    display: inline-block
+    border-left: 1px solid $gray-500
+    padding: 16px
+  .icon-github
+    &:after 
+      +size(30px)
+      content: url(../images/icon-github.svg)
+  .icon-codepen
+    &:after 
+      +size(30px)
+      content: url(../images/icon-codepen.svg)
+  .icon-mail
+    &:after 
+      +size(30px)
+      content: url(../images/icon-mail.svg)
+  .footer-txt
+    font-weight: 500
+    letter-spacing: 2px
+    padding-left: 2px
+    margin-top: 22px
+    position: absolute
+    left: 50%
+    transform: translateX(-50%)
+
+.copyright 
+  font-size: 12px
+  text-align: right
+  padding: 16px
