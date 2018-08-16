@@ -8,17 +8,26 @@
 /*------------------------------------*/
 /*  Section
 /*------------------------------------*/  
+.section-title, .section-title-cn
+  height: 110px
+  line-height: 110px
+  letter-spacing: 1px
+  margin-bottom: 0
+  display: inline-block
+
 .section-title
-  color: $gray-900
-  font-size: 24px
-  padding: 54px 0
+  font-weight: 500
+  margin-right: 8px
   &:before
     +size(50px, 2px)
     content: ''
-    background-color: $gray-900
+    background-color: $black
     vertical-align: middle
     display: inline-block
     margin-right: 16px
+
+.section-title-cn
+  font-weight: 600
 
 /*------------------------------------*/
 /*  Banner 
@@ -28,25 +37,17 @@
   color: $gray-100
   overflow: hidden
   position: relative
-
-.banner-txt
-  margin: 0 auto
-  position: absolute
-  top: 50%
-  transform: translateY(-50%)
-  z-index: 1
-
-.banner-txt-title
-  +font-title() 
-  margin-bottom: 64px
-
-.banner-txt-subtitle
-  +font-subtitle()  
-
-.banner-img
-  width: 50%
-  overflow: hidden
-  float: right
+  .banner-txt
+    margin: 0 auto
+    position: absolute
+    top: 50%
+    transform: translateY(-50%)
+    z-index: 1
+    .banner-txt-title
+      +font-title() 
+      margin-bottom: 64px
+    .banner-txt-subtitle
+      +font-subtitle()  
 
 .innerPage
   .banner
@@ -56,5 +57,151 @@
     width: 60%
     padding-right: 154px
     padding-left: 154px
-  .banner-txt-title
-    margin-bottom: 32px
+    .banner-txt-title
+      margin-bottom: 32px
+  .banner-img
+    width: 50%
+    overflow: hidden
+    float: right
+
+/*------------------------------------*/
+/*  Index Works   
+/*------------------------------------*/  
+// 作品項目  
+.work            // ul
+  display: flex
+  flex-wrap: wrap
+  padding: 0     // 清除 ul 預設樣式
+  margin: 0      // 清除 ul 預設樣式
+  margin-bottom: 30px
+  .work-list     // li
+    width: 25%   // 一列4個
+    height: 100%
+    border-right: 1px solid $gray-500 
+    display: inline-block
+    &:nth-last-child(1)
+      border-right: 0
+    &:nth-child(even) 
+      .work-list-item
+        transform: translateY(100%)  // 雙數 item 位移到下排
+    // .work-list-item
+    //   &.active
+        // 內框線動畫特效待研究
+        // &:before
+        //   content: ""
+        //   +size(calc(100% - 32px))
+        //   display: block
+        //   border:  1px solid $white
+        //   z-index: -1
+        //   position: absolute
+        //   margin:
+        //     top: -16px
+        //     left:  -16px
+
+// 作品文字
+a.work-list-item
+  color: $white
+  &:hover
+    color: $white
+
+.work-list-item
+  display: block
+  overflow: hidden
+  padding: 32px
+  transition: all 1.5s
+  &:hover
+    background-color: rgba($gray-900, 0.8)
+  &.active
+    background-color: rgba($gray-900, 0.8)
+    .title
+      &::after
+        content: attr(data-title)
+        font-size: 240px
+        margin-top: 48px
+        position: absolute
+        left: 50%
+        transform: translateX(-50%)
+  .number
+    letter-spacing: 4px
+    border-bottom: 2px solid $white
+    padding:
+      bottom: 8px
+  .title
+    font-weight: 500
+    text-transform: uppercase  // 全大寫
+    letter-spacing: 1px
+    margin-top: 32px 
+    position: relative
+  .subtitle
+    color: $gray-400
+    font-weight: 300
+
+// 作品圖
+.workImg
+  width: calc(100% - 60px)  // 寬度不等於 relective 元件的問題點？
+  overflow: hidden
+  position: absolute
+  top: 0
+  z-index: -1
+  .workImg-img
+    opacity: 0              // 初始狀態
+    position: absolute
+    overflow: hidden
+    transform: scale(1)
+    transition: all 1.5s
+    &.active
+      opacity: 1
+      transform: scale(1.05)
+      transition: all 1.5s
+  img.workImg-img
+    height: 100%
+
+
+@media (max-width: 991px)
+  .work 
+    .work-list 
+      width: 50%
+      &:nth-child(even)
+        border-right: 0
+        .work-list-item
+          transform: translateY(0)
+          
+@media (max-width: 639px)
+  .work 
+    .work-list 
+      width: 100%
+
+
+/*------------------------------------*/
+/*  Animation
+/*------------------------------------*/ 
+
+// Typing Effect 
+.index
+  .banner-txt
+    .banner-txt-title
+      &:after
+        content: ''
+        +size(1px, 60px)
+        background-color: $gray-100
+        display: inline-block
+        margin-left: 16px
+        animation: caret 0.5s steps(1) infinite
+      &.finish:after
+        display: none
+    .banner-txt-subtitle
+      display: none
+      &:after
+        content: ''
+        +size(1px, 20px)
+        background-color: $gray-100
+        display: inline-block
+        margin-left: 16px
+        animation: caret 1s steps(1) infinite
+
+// 插入符號
+@keyframes caret
+  0%
+    background-color: transparent
+  50%
+    background-color: $gray-100
