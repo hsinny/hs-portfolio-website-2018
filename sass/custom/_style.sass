@@ -1,6 +1,7 @@
 // *
 //   outline: 1px solid $gray-500
 
+/* 1rem = 16px  margin / padding 單位都用 rem */
 
 /*------------------------------------*/
 /* Layout   
@@ -8,27 +9,33 @@
 /*------------------------------------*/
 /*  Section
 /*------------------------------------*/  
+.section
+  &:last-child
+    margin-bottom: 2rem
+
 .section-title, .section-title-cn
   height: 110px
   line-height: 110px
-  letter-spacing: 1px
   margin-bottom: 0
   display: inline-block
 
 .section-title
   font-weight: 500
-  margin-right: 8px
+  margin-right: .5rem
   &:before
     +size(50px, 2px)
     content: ''
     background-color: $black
     vertical-align: middle
     display: inline-block
-    margin-right: 16px
+    margin-right: 1rem
 
 .section-title-cn
   font-weight: 600
 
+.section-subtitle
+  text-align: center
+  margin-bottom: 3rem
 /*------------------------------------*/
 /*  Banner 
 /*------------------------------------*/  
@@ -45,7 +52,7 @@
     z-index: 1
     .banner-txt-title
       +font-title() 
-      margin-bottom: 64px
+      margin-bottom: 4rem
     .banner-txt-subtitle
       +font-subtitle()  
 
@@ -54,11 +61,11 @@
     color: $black
     height: calc(100vh - 110px)
   .banner-txt
-    width: 60%
-    padding-right: 154px
-    padding-left: 154px
+    width: 65%
+    padding-right: 10rem
+    padding-left: 10rem
     .banner-txt-title
-      margin-bottom: 32px
+      margin-bottom: 2rem
   .banner-img
     width: 50%
     overflow: hidden
@@ -73,7 +80,7 @@
   flex-wrap: wrap
   padding: 0     // 清除 ul 預設樣式
   margin: 0      // 清除 ul 預設樣式
-  margin-bottom: 30px
+  margin-bottom: 2rem
   .work-list     // li
     width: 25%   // 一列4個
     height: 100%
@@ -107,7 +114,7 @@ a.work-list-item
 .work-list-item
   display: block
   overflow: hidden
-  padding: 32px
+  padding: 2rem
   transition: all 1.5s
   &:hover
     background-color: rgba($gray-900, 0.8)
@@ -117,7 +124,7 @@ a.work-list-item
       &::after
         content: attr(data-title)
         font-size: 240px
-        margin-top: 48px
+        margin-top: 4rem
         position: absolute
         left: 50%
         transform: translateX(-50%)
@@ -125,12 +132,11 @@ a.work-list-item
     letter-spacing: 4px
     border-bottom: 2px solid $white
     padding:
-      bottom: 8px
+      bottom: .5rem
   .title
     font-weight: 500
     text-transform: uppercase  // 全大寫
-    letter-spacing: 1px
-    margin-top: 32px 
+    margin-top: 2rem
     position: relative
   .subtitle
     color: $gray-400
@@ -173,6 +179,39 @@ a.work-list-item
 
 
 /*------------------------------------*/
+/*  Works - Detail
+/*------------------------------------*/ 
+.detail
+  .detail-header
+    display: flex
+    justify-content: space-between
+    border-bottom: 1px solid $gray-500
+    padding-bottom: 1.5rem
+    margin-bottom: 2rem
+    .detail-header-title
+      letter-spacing: 1px
+    .detail-header-subtitle
+      color: $gray-700
+      font-weight: 300
+  .icon-work-link
+    margin-top: 5px
+
+.description                // dl
+  dt 
+    +font-heading()
+    font-size: $h4-font-size
+    font-weight: 500
+  dd 
+    color: $gray-500
+    font-size: $h6-font-size
+    font-weight: 300
+    line-height: 2
+    margin-bottom: 2rem
+  .dd-title
+    margin-top: 2.5rem
+
+
+/*------------------------------------*/
 /*  Animation
 /*------------------------------------*/ 
 
@@ -185,7 +224,7 @@ a.work-list-item
         +size(1px, 60px)
         background-color: $gray-100
         display: inline-block
-        margin-left: 16px
+        margin-left: 1rem
         animation: caret 0.5s steps(1) infinite
       &.finish:after
         display: none
@@ -196,7 +235,7 @@ a.work-list-item
         +size(1px, 20px)
         background-color: $gray-100
         display: inline-block
-        margin-left: 16px
+        margin-left: 1rem
         animation: caret 1s steps(1) infinite
 
 // 插入符號
