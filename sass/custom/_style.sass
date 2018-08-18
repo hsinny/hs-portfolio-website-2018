@@ -36,6 +36,27 @@
 .section-subtitle
   text-align: center
   margin-bottom: 3rem
+
+.section-container
+  padding:
+    top: 5rem
+    bottom: 5rem
+
+@media (max-width: 1199px)
+  .section-container
+    padding:
+      top: 3rem
+      bottom: 3rem
+
+@media (max-width: 767px)
+  .section-title, .section-title-cn
+    height: 80px
+    line-height: 80px
+  
+  .section-subtitle
+    margin-bottom: 1.5rem
+    
+
 /*------------------------------------*/
 /*  Banner 
 /*------------------------------------*/  
@@ -61,7 +82,7 @@
     color: $black
     height: calc(100vh - 110px)
   .banner-txt
-    width: 65%
+    width: 82%
     padding-right: 10rem
     padding-left: 10rem
     .banner-txt-title
@@ -70,6 +91,43 @@
     width: 50%
     overflow: hidden
     float: right
+
+@media (max-width: 1439px)
+  .innerPage
+    .banner-txt
+      padding-right: 4rem
+      padding-left: 4rem
+
+@media (max-width: 1199px)
+  .innerPage
+    .banner
+      height: auto
+      padding-top: 5rem
+      // padding-bottom: 5rem 
+    .banner-txt
+      width: 100%
+      margin-bottom: 2rem
+      position: relative
+      top: 0
+      transform: translateY(0)
+    .banner-img
+      width: 87%
+      height: 60vh
+      margin: 0 auto
+      float: none
+
+@media (max-width: 767px)
+  .innerPage 
+    .banner 
+      padding-top: 2rem
+    .banner-txt 
+      padding-right: 0rem
+      padding-left: 0rem
+      .banner-txt-title
+        margin-bottom: 0.5rem
+    .banner-img
+      width: 100%
+
 
 /*------------------------------------*/
 /*  Index Works   
@@ -197,18 +255,29 @@ a.work-list-item
     margin-top: 5px
 
 .description                // dl
+  margin-bottom: 0
   dt 
+    @extend %h4
     +font-heading()
-    font-size: $h4-font-size
     font-weight: 500
   dd 
+    @extend %h6
     color: $gray-500
-    font-size: $h6-font-size
     font-weight: 300
     line-height: 2
     margin-bottom: 2rem
+    &:last-child
+      margin-bottom: 0
   .dd-title
     margin-top: 2.5rem
+
+@media (max-width: 1199px)  // 平版直式
+  .detail, .description
+    margin-top: 2rem
+  .detail
+    .icon-work-link
+      +size(40px)
+
 
 
 /*------------------------------------*/

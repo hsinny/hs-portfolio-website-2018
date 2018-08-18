@@ -13,12 +13,118 @@ h1, h2, h3, h4, h5, h6,
   color: $headings-color;
 }
 
-h1, .h1 { font-size: $h1-font-size; }
-h2, .h2 { font-size: $h2-font-size; }
-h3, .h3 { font-size: $h3-font-size; }
-h4, .h4 { font-size: $h4-font-size; }
-h5, .h5 { font-size: $h5-font-size; }
-h6, .h6 { font-size: $h6-font-size; }
+// h1, .h1 { font-size: $h1-font-size; }
+// h2, .h2 { font-size: $h2-font-size; }
+// h3, .h3 { font-size: $h3-font-size; }
+// h4, .h4 { font-size: $h4-font-size; }
+// h5, .h5 { font-size: $h5-font-size; }
+// h6, .h6 { font-size: $h6-font-size; }
+
+//
+// Add Headings RWD Fonts Size
+//
+
+%h1, h1, .h1 {
+  font-size: $h1-font-size * $font-xs * 0.6; 
+
+  @media (min-width: map-get($grid-breakpoints, sm)) {
+    font-size: $h1-font-size * $font-sm * 0.8;
+  }
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    font-size: $h1-font-size * $font-md * 0.8;
+  }
+  @media (min-width: map-get($grid-breakpoints, lg)) {
+    font-size: $h1-font-size * $font-lg;
+  }
+  @media (min-width: map-get($grid-breakpoints, xl)) {
+    font-size: $h1-font-size;
+  }
+}
+
+%h2, h2, .h2 {
+  font-size: $h2-font-size * $font-xs;
+
+  @media (min-width: map-get($grid-breakpoints, sm)) {
+    font-size: $h2-font-size * $font-sm;
+  }
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    font-size: $h2-font-size * $font-md;
+  }
+  @media (min-width: map-get($grid-breakpoints, lg)) {
+    font-size: $h2-font-size * $font-lg;
+  }
+  @media (min-width: map-get($grid-breakpoints, xl)) {
+    font-size: $h2-font-size;
+  }
+}
+
+%h3, h3, .h3 {
+  font-size: $h3-font-size * $font-xs;
+
+  @media (min-width: map-get($grid-breakpoints, sm)) {
+    font-size: $h3-font-size * $font-sm;
+  }
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    font-size: $h3-font-size * $font-md;
+  }
+  @media (min-width: map-get($grid-breakpoints, lg)) {
+    font-size: $h3-font-size * $font-lg;
+  }
+  @media (min-width: map-get($grid-breakpoints, xl)) {
+    font-size: $h3-font-size;
+  }
+}
+
+%h4, h4, .h4 {
+  font-size: $h4-font-size * $font-xs;
+
+  @media (min-width: map-get($grid-breakpoints, sm)) {
+    font-size: $h4-font-size * $font-sm;
+  }
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    font-size: $h4-font-size * $font-md * 1.1;
+  }
+  @media (min-width: map-get($grid-breakpoints, lg)) {
+    font-size: $h4-font-size * $font-lg;
+  }
+  @media (min-width: map-get($grid-breakpoints, xl)) {
+    font-size: $h4-font-size;
+  }
+}
+
+%h5, h5, .h5 {
+  font-size: $h5-font-size * $font-xs;
+
+  @media (min-width: map-get($grid-breakpoints, sm)) {
+    font-size: $h5-font-size * $font-sm;
+  }
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    font-size: $h5-font-size * $font-md * 1.2;
+  }
+  @media (min-width: map-get($grid-breakpoints, lg)) {
+    font-size: $h5-font-size * $font-lg;
+  }
+  @media (min-width: map-get($grid-breakpoints, xl)) {
+    font-size: $h5-font-size;
+  }
+}
+
+%h6, h6, .h6 {
+  font-size: $h6-font-size * $font-xs;
+
+  @media (min-width: map-get($grid-breakpoints, sm)) {
+    font-size: $h6-font-size * $font-sm;
+  }
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    font-size: $h6-font-size * $font-md * 1.2;
+  }
+  @media (min-width: map-get($grid-breakpoints, lg)) {
+    font-size: $h6-font-size * $font-lg;
+  }
+  @media (min-width: map-get($grid-breakpoints, xl)) {
+    font-size: $h6-font-size;
+  }
+}
 
 .lead {
   font-size: $lead-font-size;
