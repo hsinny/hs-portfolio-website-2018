@@ -10,15 +10,15 @@
 
 // stylelint-disable
 $white:    #fff !default;
-$gray-100: #f8f9fa !default;
-$gray-200: #e9ecef !default;
-$gray-300: #dee2e6 !default;
-$gray-400: #ced4da !default;
-$gray-500: #adb5bd !default;
-$gray-600: #6c757d !default;
-$gray-700: #495057 !default;
-$gray-800: #343a40 !default;
-$gray-900: #212529 !default;
+$gray-100: #f6f6f6 !default;
+$gray-200: #dee2e6 !default;
+$gray-300: #ced4da !default;
+$gray-400: #adb5bd !default;
+$gray-500: #6c757d !default;
+$gray-600: #495057 !default;
+$gray-700: #343a40 !default;
+$gray-800: #272b35 !default;
+$gray-900: #1a1a1a !default;
 $black:    #000 !default;
 
 $grays: () !default;
@@ -41,7 +41,7 @@ $pink:    #e83e8c !default;
 $red:     #dc3545 !default;
 $orange:  #fd7e14 !default;
 $yellow:  #ffc107 !default;
-$green:   #28a745 !default;
+$green:   #10cfbd !default;
 $teal:    #20c997 !default;
 $cyan:    #17a2b8 !default;
 
@@ -119,11 +119,11 @@ $spacer: 1rem !default;
 $spacers: () !default;
 $spacers: map-merge((
   0: 0,
-  1: ($spacer * .25),
-  2: ($spacer * .5),
-  3: $spacer,
-  4: ($spacer * 1.5),
-  5: ($spacer * 3)
+  1: ($spacer * 1),   // * .25  // 寫 RWD
+  2: ($spacer * 2),   // * .5
+  3: ($spacer * 3),   // * 1
+  4: ($spacer * 4),   // * 1.5
+  5: ($spacer * 5)    // * 3
 ), $spacers);
 
 // This variable affects the `.h-*` and `.w-*` classes.
@@ -166,10 +166,11 @@ $paragraph-margin-bottom:   1rem !default;
 
 $grid-breakpoints: (
   xs: 0,
-  sm: 576px,
+  sm: 480px,
   md: 768px,
-  lg: 992px,
-  xl: 1600px //1200px
+  lg: 992px,   // ori 992px
+  xl: 1200px,  // 1600px  // ori 1200px
+ xxl: 1440px
 ) !default;
 
 @include _assert-ascending($grid-breakpoints, "$grid-breakpoints");
@@ -181,10 +182,11 @@ $grid-breakpoints: (
 // Define the maximum width of `.container` for different screen sizes.
 
 $container-max-widths: (
-  sm: 540px,
+  sm: 720px,
   md: 720px,
-  lg: 960px,
-  xl: 1570px //1140px
+  lg: 960px,    // ori 960px
+  xl: 1140px,   // 1570px  // ori 1140px
+ xxl: 1600px    // 1400px
 ) !default;
 
 @include _assert-ascending($container-max-widths, "$container-max-widths");
@@ -248,8 +250,14 @@ $h3-font-size:                $font-size-base * 1.5 !default;      // 24px  // *
 $h4-font-size:                $font-size-base * 1.2 !default;      // 20px  // * 1.5
 $h5-font-size:                $font-size-base * 1.125 !default;    // 18px  // * 1.25
 $h6-font-size:                $font-size-base !default;
+ 
+// Add for Headings RWD Fonts Size (字型縮小倍數)
+$font-xs: .65;
+$font-sm: .7;
+$font-md: .75;
+$font-lg: .85;
 
-$headings-margin-bottom:      ($spacer / 2) !default;
+$headings-margin-bottom:      ($spacer / 1.3) !default;            // ($spacer / 2) => 0.5rem
 $headings-font-family:        inherit !default;
 $headings-font-weight:        700 !default;     // 500
 $headings-line-height:        1.2 !default;
@@ -721,12 +729,12 @@ $popover-arrow-outer-color:         fade-in($popover-border-color, .05) !default
 // Badges
 
 $badge-font-size:                   75% !default;
-$badge-font-weight:                 $font-weight-bold !default;
-$badge-padding-y:                   .25em !default;
+$badge-font-weight:                 $font-weight-normal !default;   // $font-weight-bold
+$badge-padding-y:                   .4em !default;                  // .25rem
 $badge-padding-x:                   .4em !default;
 $badge-border-radius:               $border-radius !default;
 
-$badge-pill-padding-x:              .6em !default;
+$badge-pill-padding-x:              1em !default;                  // .6rem
 // Use a higher than normal value to ensure completely rounded edges when
 // customizing padding or font-size on labels.
 $badge-pill-border-radius:          10rem !default;
