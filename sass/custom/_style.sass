@@ -75,7 +75,9 @@
       +font-title() 
       margin-bottom: 4rem
     .banner-txt-subtitle
-      +font-subtitle()  
+      +font-subtitle() 
+      @extend %h3 
+      width: 60%
 
 .innerPage
   .banner
@@ -125,6 +127,8 @@
       padding-left: 0rem
       .banner-txt-title
         margin-bottom: 0.5rem
+      .banner-txt-subtitle
+        width: 100%
     .banner-img
       width: 100%
 

@@ -36,6 +36,10 @@
   flex-wrap: wrap;
   margin-right: ($grid-gutter-width / -2);
   margin-left: ($grid-gutter-width / -2);
+  @media (max-width: map-get($grid-breakpoints, sm)) {
+    margin-right: ($grid-gutter-width / -4);
+    margin-left: ($grid-gutter-width / -4);
+  }
 }
 
 @mixin make-col-ready() {
