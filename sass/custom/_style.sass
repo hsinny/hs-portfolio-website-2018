@@ -75,7 +75,9 @@
       +font-title() 
       margin-bottom: 4rem
     .banner-txt-subtitle
-      +font-subtitle()  
+      +font-subtitle() 
+      @extend %h3 
+      width: 60%
 
 .innerPage
   .banner
@@ -125,6 +127,8 @@
       padding-left: 0rem
       .banner-txt-title
         margin-bottom: 0.5rem
+      .banner-txt-subtitle
+        width: 100%
     .banner-img
       width: 100%
 
@@ -176,6 +180,14 @@ a.work-list-item
   transition: all 1.5s
   &:hover
     background-color: rgba($gray-900, 0.8)
+    .title
+      &::after
+        content: attr(data-title)
+        font-size: 240px
+        margin-top: 4rem
+        position: absolute
+        left: 50%
+        transform: translateX(-50%)
   &.active
     background-color: rgba($gray-900, 0.8)
     .title
@@ -279,6 +291,7 @@ a.work-list-item
       +size(40px)
 
 
+  
 
 /*------------------------------------*/
 /*  Animation

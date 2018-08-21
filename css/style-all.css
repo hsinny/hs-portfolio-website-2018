@@ -345,6 +345,10 @@ html {
   flex-wrap: wrap;
   margin-right: -30px;
   margin-left: -30px; }
+  @media (max-width: 480px) {
+    .row {
+      margin-right: -15px;
+      margin-left: -15px; } }
 
 .no-gutters {
   margin-right: 0;
@@ -2904,19 +2908,19 @@ h2, .h2 {
     h2, .h2 {
       font-size: 2rem; } }
 
-h3, .h3 {
+.banner .banner-txt .banner-txt-subtitle, h3, .h3 {
   font-size: 0.975rem; }
   @media (min-width: 480px) {
-    h3, .h3 {
+    .banner .banner-txt .banner-txt-subtitle, h3, .h3 {
       font-size: 1.05rem; } }
   @media (min-width: 768px) {
-    h3, .h3 {
+    .banner .banner-txt .banner-txt-subtitle, h3, .h3 {
       font-size: 1.125rem; } }
   @media (min-width: 992px) {
-    h3, .h3 {
+    .banner .banner-txt .banner-txt-subtitle, h3, .h3 {
       font-size: 1.275rem; } }
   @media (min-width: 1200px) {
-    h3, .h3 {
+    .banner .banner-txt .banner-txt-subtitle, h3, .h3 {
       font-size: 1.5rem; } }
 
 .description dt, h4, .h4 {
@@ -3144,6 +3148,10 @@ pre {
   flex-wrap: wrap;
   margin-right: -30px;
   margin-left: -30px; }
+  @media (max-width: 480px) {
+    .row {
+      margin-right: -15px;
+      margin-left: -15px; } }
 
 .no-gutters {
   margin-right: 0;
@@ -10862,7 +10870,8 @@ body {
     .banner .banner-txt .banner-txt-subtitle {
       line-height: 1.6;
       letter-spacing: 2px;
-      font-weight: 300; }
+      font-weight: 300;
+      width: 60%; }
 
 .innerPage .banner {
   color: #000;
@@ -10911,6 +10920,8 @@ body {
     padding-left: 0rem; }
     .innerPage .banner-txt .banner-txt-title {
       margin-bottom: 0.5rem; }
+    .innerPage .banner-txt .banner-txt-subtitle {
+      width: 100%; }
   .innerPage .banner-img {
     width: 100%; } }
 
@@ -10954,6 +10965,15 @@ a.work-list-item {
   transition: all 1.5s; }
   .work-list-item:hover {
     background-color: rgba(26, 26, 26, 0.8); }
+    .work-list-item:hover .title::after {
+      content: attr(data-title);
+      font-size: 240px;
+      margin-top: 4rem;
+      position: absolute;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      -ms-transform: translateX(-50%);
+      transform: translateX(-50%); }
   .work-list-item.active {
     background-color: rgba(26, 26, 26, 0.8); }
     .work-list-item.active .title::after {
