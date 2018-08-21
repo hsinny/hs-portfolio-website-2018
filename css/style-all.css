@@ -10965,6 +10965,15 @@ a.work-list-item {
   transition: all 1.5s; }
   .work-list-item:hover {
     background-color: rgba(26, 26, 26, 0.8); }
+    .work-list-item:hover .title::after {
+      content: attr(data-title);
+      font-size: 240px;
+      margin-top: 4rem;
+      position: absolute;
+      left: 50%;
+      -webkit-transform: translateX(-50%);
+      -ms-transform: translateX(-50%);
+      transform: translateX(-50%); }
   .work-list-item.active {
     background-color: rgba(26, 26, 26, 0.8); }
     .work-list-item.active .title::after {
