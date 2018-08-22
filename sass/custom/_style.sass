@@ -426,6 +426,55 @@ a.work-list-item
 
 
 /*------------------------------------*/
+/*  Works
+/*------------------------------------*/ 
+.works
+  .card
+    +color($white, transparent)
+    height: 430px
+    border: none
+    border-right: 1px solid $gray-700 
+    border-left: 1px solid $gray-700 
+    transition: 1s all
+    position: relative
+    &:hover
+      .card-content
+        height: 220px
+        background-color: $white
+      .card-title
+        color: $black
+    .card-content
+      width: 100%
+      position: absolute
+      height: 200px
+      transition: all 150ms ease-out
+      bottom: 0
+    .card-title
+      font-weight: 500
+    .card-text
+      color: $gray-500
+      margin-bottom: 1rem
+    .card-footer
+      display: flex
+      width: 100%
+      justify-content: space-between
+      background-color: transparent
+      border-top: none
+      padding-bottom: 1.5rem
+      position: absolute
+      bottom: 0
+    a 
+      color: $white
+  .col-lg-3
+    &:nth-child(4n+1)
+      .card
+        border-left: none
+    &:nth-child(4n+0)
+      .card
+        border-right: none
+    
+      
+/*------------------------------------*/
 /*  Animation
 /*------------------------------------*/ 
 

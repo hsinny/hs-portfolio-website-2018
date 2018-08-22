@@ -6669,8 +6669,7 @@ tbody.collapse.show {
   word-wrap: break-word;
   background-color: #fff;
   background-clip: border-box;
-  border: 1px solid rgba(0, 0, 0, 0.125);
-  border-radius: 0.25rem; }
+  border: 1px solid rgba(0, 0, 0, 0.125); }
   .card > hr {
     margin-right: 0;
     margin-left: 0; }
@@ -6744,14 +6743,10 @@ tbody.collapse.show {
   border-radius: calc(0.25rem - 1px); }
 
 .card-img-top {
-  width: 100%;
-  border-top-left-radius: calc(0.25rem - 1px);
-  border-top-right-radius: calc(0.25rem - 1px); }
+  width: 100%; }
 
 .card-img-bottom {
-  width: 100%;
-  border-bottom-right-radius: calc(0.25rem - 1px);
-  border-bottom-left-radius: calc(0.25rem - 1px); }
+  width: 100%; }
 
 .card-deck {
   display: -webkit-box;
@@ -11238,6 +11233,62 @@ a.work-list-item {
 @media (max-width: 639px) {
   .form-customized {
     padding: 1rem 1.5rem; } }
+
+/*------------------------------------*/
+/*  Works */
+/*------------------------------------*/
+.works .card {
+  color: #fff;
+  background-color: transparent;
+  height: 430px;
+  border: none;
+  border-right: 1px solid #343a40;
+  border-left: 1px solid #343a40;
+  -webkit-transition: 1s all;
+  -o-transition: 1s all;
+  transition: 1s all;
+  position: relative; }
+  .works .card:hover .card-content {
+    height: 220px;
+    background-color: #fff; }
+  .works .card:hover .card-title {
+    color: #000; }
+  .works .card .card-content {
+    width: 100%;
+    position: absolute;
+    height: 200px;
+    -webkit-transition: all 150ms ease-out;
+    -o-transition: all 150ms ease-out;
+    transition: all 150ms ease-out;
+    bottom: 0; }
+  .works .card .card-title {
+    font-weight: 500; }
+  .works .card .card-text {
+    color: #6c757d;
+    margin-bottom: 1rem; }
+  .works .card .card-footer {
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    width: 100%;
+    -webkit-box-pack: justify;
+    -webkit-justify-content: space-between;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    background-color: transparent;
+    border-top: none;
+    padding-bottom: 1.5rem;
+    position: absolute;
+    bottom: 0; }
+  .works .card a {
+    color: #fff; }
+
+.works .col-lg-3:nth-child(4n+1) .card {
+  border-left: none; }
+
+.works .col-lg-3:nth-child(4n+0) .card {
+  border-right: none; }
 
 /*------------------------------------*/
 /*  Animation */
