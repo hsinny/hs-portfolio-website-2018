@@ -113,7 +113,24 @@ h1, h2, h3, h4, h5, h6,
   font-size: $h6-font-size * $font-xs;
 
   @media (min-width: map-get($grid-breakpoints, sm)) {
-    font-size: $h6-font-size * $font-sm;
+    font-size: $h6-font-size * $font-sm * 1.2;
+  }
+  @media (min-width: map-get($grid-breakpoints, md)) {
+    font-size: $h6-font-size * $font-md * 1.2;
+  }
+  @media (min-width: map-get($grid-breakpoints, lg)) {
+    font-size: $h6-font-size * $font-lg;
+  }
+  @media (min-width: map-get($grid-breakpoints, xl)) {
+    font-size: $h6-font-size;
+  }
+}
+
+%p, p {
+  font-size: $h6-font-size * $font-xs;
+
+  @media (min-width: map-get($grid-breakpoints, sm)) {
+    font-size: $h6-font-size * $font-sm * 1.2;
   }
   @media (min-width: map-get($grid-breakpoints, md)) {
     font-size: $h6-font-size * $font-md * 1.2;

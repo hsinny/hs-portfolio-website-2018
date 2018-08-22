@@ -85,8 +85,7 @@
     height: calc(100vh - 110px)
   .banner-txt
     width: 82%
-    padding-right: 10rem
-    padding-left: 10rem
+    padding: 5rem 10rem
     .banner-txt-title
       margin-bottom: 2rem
   .banner-img
@@ -104,10 +103,9 @@
   .innerPage
     .banner
       height: auto
-      padding-top: 5rem
-      // padding-bottom: 5rem 
     .banner-txt
       width: 100%
+      padding-bottom: 0rem 
       margin-bottom: 2rem
       position: relative
       top: 0
@@ -123,8 +121,7 @@
     .banner 
       padding-top: 2rem
     .banner-txt 
-      padding-right: 0rem
-      padding-left: 0rem
+      padding: 0
       .banner-txt-title
         margin-bottom: 0.5rem
       .banner-txt-subtitle
@@ -291,7 +288,142 @@ a.work-list-item
       +size(40px)
 
 
+/*------------------------------------*/
+/* About
+/*------------------------------------*/ 
+.abilities-item
+  width: 100px 
+  display: inline-block
+  text-align: center
+  vertical-align: text-top
+  margin-top: 1rem
+  .abilities-item-icon
+    width: 40px
+  .abilities-item-txt 
+    font-size: 14px
+    line-height: 1.2
+    margin-top: .5rem
+
+.about
+  background-color: $dark
+  .detail
+    width: 50% 
+    padding: 7.5rem 
+    left: 50% 
+    position: relative
+
+.contact
+  .detail
+    width: 100% 
+    padding: 7.5rem 
+  .detail-txt
+    color: $white
+    font-weight: 300
+    line-height: 2rem
+
+@media (max-width: 1599px)
+  .about, .contact
+    .detail
+      padding: 4rem 
+
+@media (max-width: 1199px)
+  .about
+    padding-top: 40vh
+    .detail
+      width: 100%
+      left: 0
+      top: 0
+
+  .contact
+    .detail
+      padding: 2rem 4rem 1rem
+
+@media (max-width: 639px)
+  .about, .contact
+    .detail
+      padding: 2rem 
+   
+  .abilities
+    margin: 0
+    padding: 0
+
+  .abilities-item
+    width: 88px
+    .abilities-item-txt
+      font-size: 12px
+
+
+/*------------------------------------*/
+/*  Contact Form
+/*------------------------------------*/ 
+.form-customized
+  border:  1px solid $white
+  padding: 1.5rem 2rem
+  label
+    @extend %h6
+    color: $white
+    margin: 16px 0 8px
+  input
+    color: $gray-500
+  .form-control
+    border-bottom: 1px solid $white
+  input[type="submit"]
+    width: 100%
+    display: block
+    background-color: $white
+    margin: 32px 0 24px
+    &:hover
+      +color($gray-500, $black)
+  textarea
+    height: 96px
+    color: $gray-500
+    background-color: transparent
+  input, input[type="submit"]
+    height: 48px
+    background-color: transparent
+  .btn-submit
+    +color($white, transparent) 
+    width: 100%
+    height: 48px
+    display: block
+    overflow: hidden
+    margin: 2rem 0 1rem
+    transition: 1s all
+    position: relative
+    &:after
+      content: ''
+      +size(100%, 120%)
+      background-color: $white
+      margin-top: -0.8rem
+      transform: translateX(-100%)
+      transition: 1s all
+      position: absolute
+      left: 0
+      z-index: -1
+    &:hover
+      color: $dark
+      &:after
+        transform: translateX(0%)
   
+.required
+  vertical-align: super
+
+@media (max-width: 1199px)
+  .form-customized  
+    margin-top: -3rem
+    margin-bottom: 3rem
+
+@media (max-width: 991px)
+  .form-customized
+    label
+      margin: .5rem 0 .5rem
+    input, .btn-submit
+      height: 40px
+
+@media (max-width: 639px)
+  .form-customized
+    padding: 1rem 1.5rem
+
 
 /*------------------------------------*/
 /*  Animation
