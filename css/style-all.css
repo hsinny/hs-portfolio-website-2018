@@ -2923,23 +2923,23 @@ h2, .h2 {
     .banner .banner-txt .banner-txt-subtitle, h3, .h3 {
       font-size: 1.5rem; } }
 
-.description dt, h4, .h4 {
-  font-size: 0.78rem; }
+.description dt, .works .card .card-title, h4, .h4 {
+  font-size: 0.84rem; }
   @media (min-width: 480px) {
-    .description dt, h4, .h4 {
+    .description dt, .works .card .card-title, h4, .h4 {
       font-size: 0.84rem; } }
   @media (min-width: 768px) {
-    .description dt, h4, .h4 {
+    .description dt, .works .card .card-title, h4, .h4 {
       font-size: 0.99rem; } }
   @media (min-width: 992px) {
-    .description dt, h4, .h4 {
+    .description dt, .works .card .card-title, h4, .h4 {
       font-size: 1.02rem; } }
   @media (min-width: 1200px) {
-    .description dt, h4, .h4 {
+    .description dt, .works .card .card-title, h4, .h4 {
       font-size: 1.2rem; } }
 
 h5, .h5 {
-  font-size: 0.73125rem; }
+  font-size: 0.7875rem; }
   @media (min-width: 480px) {
     h5, .h5 {
       font-size: 0.7875rem; } }
@@ -2954,7 +2954,7 @@ h5, .h5 {
       font-size: 1.125rem; } }
 
 .nav-link, .description dd, .form-customized label, h6, .h6 {
-  font-size: 0.65rem; }
+  font-size: 0.845rem; }
   @media (min-width: 480px) {
     .nav-link, .description dd, .form-customized label, h6, .h6 {
       font-size: 0.84rem; } }
@@ -2968,19 +2968,19 @@ h5, .h5 {
     .nav-link, .description dd, .form-customized label, h6, .h6 {
       font-size: 1rem; } }
 
-p {
-  font-size: 0.65rem; }
+.works .card .card-text, p {
+  font-size: 0.845rem; }
   @media (min-width: 480px) {
-    p {
+    .works .card .card-text, p {
       font-size: 0.84rem; } }
   @media (min-width: 768px) {
-    p {
+    .works .card .card-text, p {
       font-size: 0.9rem; } }
   @media (min-width: 992px) {
-    p {
+    .works .card .card-text, p {
       font-size: 0.85rem; } }
   @media (min-width: 1200px) {
-    p {
+    .works .card .card-text, p {
       font-size: 1rem; } }
 
 .lead {
@@ -11243,16 +11243,33 @@ a.work-list-item {
   height: 430px;
   border: none;
   border-right: 1px solid #343a40;
-  border-left: 1px solid #343a40;
   -webkit-transition: 1s all;
   -o-transition: 1s all;
   transition: 1s all;
   position: relative; }
+  .works .card:hover .card-img img {
+    -webkit-transform: scale(1.2);
+    -ms-transform: scale(1.2);
+    transform: scale(1.2);
+    -webkit-transition: 1s all;
+    -o-transition: 1s all;
+    transition: 1s all; }
   .works .card:hover .card-content {
     height: 220px;
     background-color: #fff; }
   .works .card:hover .card-title {
     color: #000; }
+  .works .card .card-img {
+    height: 233px;
+    border-radius: 0;
+    overflow: hidden; }
+    .works .card .card-img img {
+      width: auto;
+      height: 100%;
+      -webkit-transition: 1s all;
+      -o-transition: 1s all;
+      transition: 1s all;
+      margin: 0 auto; }
   .works .card .card-content {
     width: 100%;
     position: absolute;
@@ -11262,7 +11279,9 @@ a.work-list-item {
     transition: all 150ms ease-out;
     bottom: 0; }
   .works .card .card-title {
-    font-weight: 500; }
+    font-weight: 500;
+    line-height: 1.5;
+    margin-bottom: 0.25rem; }
   .works .card .card-text {
     color: #6c757d;
     margin-bottom: 1rem; }
@@ -11283,12 +11302,35 @@ a.work-list-item {
     bottom: 0; }
   .works .card a {
     color: #fff; }
+  .works .card .badge-light {
+    background-color: #6c757d;
+    letter-spacing: 1px; }
 
-.works .col-lg-3:nth-child(4n+1) .card {
-  border-left: none; }
-
-.works .col-lg-3:nth-child(4n+0) .card {
+.works [class*="col-"]:nth-child(4n+0) .card {
   border-right: none; }
+
+@media (max-width: 1199px) {
+  .works [class*="col-"]:nth-child(3n+0) .card {
+    border-right: none; }
+  .works [class*="col-"]:nth-child(4n+0) .card {
+    border-right: 1px solid #343a40; } }
+
+@media (max-width: 991px) {
+  .works [class*="col-"]:nth-child(3n+0) .card {
+    border-right: 1px solid #343a40; }
+  .works [class*="col-"]:nth-child(2n+0) .card {
+    border-right: none; } }
+
+@media (max-width: 479px) {
+  .works [class*="col-"]:nth-child(3n+0) .card {
+    border-right: none; }
+  .works .card {
+    height: 370px;
+    border-right: none; }
+    .works .card:hover .card-content {
+      height: 160px; }
+    .works .card .card-content {
+      height: 140px; } }
 
 /*------------------------------------*/
 /*  Animation */
