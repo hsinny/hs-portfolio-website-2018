@@ -10794,11 +10794,14 @@ a.nav-link {
 body.hidden {
   height: 100vh;
   overflow: hidden; }
+  body.hidden main, body.hidden footer {
+    display: none; }
 
 .mobile .navbar-collapse {
   width: 100vw;
   height: 100vh;
-  background-color: #fff;
+  background-color: #000;
+  border: 1rem solid #fff;
   -webkit-box-orient: horizontal;
   -webkit-box-direction: normal;
   -webkit-flex-direction: row;
@@ -10807,6 +10810,14 @@ body.hidden {
   position: fixed;
   top: 0;
   left: 0; }
+  .mobile .navbar-collapse::before {
+    content: url("../images/brand-logo.svg");
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem; }
   .mobile .navbar-collapse .navbar-nav {
     height: 100%;
     text-align: center;
@@ -10815,9 +10826,14 @@ body.hidden {
     -ms-flex-pack: center;
     justify-content: center; }
     .mobile .navbar-collapse .navbar-nav .nav-link {
-      color: #000;
-      font-size: 12vmin;
+      color: #fff;
+      font-size: 8vmin;
       font-weight: bold; }
+
+.mobile .navbar-toggler {
+  position: fixed;
+  right: 2.5rem;
+  top: 2.5rem; }
 
 .mobile .nav-item:nth-child(1)::before {
   display: none; }

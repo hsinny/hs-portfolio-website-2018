@@ -4,8 +4,6 @@
 
 .navbar
   z-index: 999
-// .navbar-brand
-//   z-index: 1
 .navbar-toggler
   border: 0
   z-index: 1
@@ -68,25 +66,40 @@ a.nav-link
 /* RWD Navbar-collapse 
 /*------------------------------------*/ 
 body.hidden
-  height: 100vh
-  overflow: hidden
-  
+  height: 100vh     // 手機無效!?
+  overflow: hidden  // 手機無效!?
+  main, footer 
+    display: none   // 先隱藏
+
 .mobile
   .navbar-collapse 
     +size(100vw, 100vh)
-    background-color: $white
+    background-color: $black
+    border: 1rem solid $white
     flex-direction: row
     position: fixed
     top: 0
     left: 0
+    &::before
+      content: url("../images/brand-logo.svg")
+      +size(40px)
+      display: inline-block
+      position: absolute
+      top: 1.5rem
+      left: 1.5rem
     .navbar-nav
       height: 100%
       text-align: center
       justify-content: center
       .nav-link
-        color: $black
-        font-size: 12vmin
+        color: $white
+        font-size: 8vmin
         font-weight: bold
+  .navbar-toggler
+    position: fixed
+    right: 2.5rem
+    top: 2.5rem
+
   .nav-item 
     &:nth-child(1)
       &::before
