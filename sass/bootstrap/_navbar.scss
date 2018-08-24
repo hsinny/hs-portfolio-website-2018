@@ -106,7 +106,7 @@
 
 // Button for toggling the navbar when in its collapsed state
 .navbar-toggler {
-  padding: $navbar-toggler-padding-y $navbar-toggler-padding-x;
+  padding: $navbar-toggler-padding-y 0 ;  // $navbar-toggler-padding-y $navbar-toggler-padding-x
   font-size: $navbar-toggler-font-size;
   line-height: 1;
   background-color: transparent; // remove default button style
@@ -293,7 +293,7 @@
 
   .navbar-toggler {
     color: $navbar-dark-color;
-    border-color: $navbar-dark-toggler-border-color;
+    // border-color: $navbar-dark-toggler-border-color;
   }
 
   .navbar-toggler-icon {

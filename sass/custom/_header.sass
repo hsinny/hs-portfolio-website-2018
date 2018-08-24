@@ -4,31 +4,101 @@
 
 .navbar
   z-index: 999
-  
-.nav-link
+// .navbar-brand
+//   z-index: 1
+.navbar-toggler
+  border: 0
+  z-index: 1
+
+a.nav-link
   @extend %h6
   color: $black
   font-weight: 400
   letter-spacing: 2px
   display: inline-block
+  &:hover
+    color: $black
+    border-bottom: 1px solid $black
+  &.disabled
+    &:hover
+      color: $gray-400
+      border-bottom: 0
+
 .nav-item 
   &:nth-child(1)
     &::before
       content: url('../images/icon-navi_item_dot-bk.svg') 
       +size(12px)
       display: inline-block
-
+      
+.navbar-brand
+  img
+    +size(40px)
 
 // index.html
 .header-index
   +size(100%, 110px)   // 原 100vw = 1920px，在頁面超過 100vh 後，會出現 x 軸
-  position: absolute
-  .nav-link
-    color: $white
+  position: absolute     
   .nav-item 
     &:nth-child(1)
       &::before
         content: url('../images/icon-navi_item_dot.svg') 
+  a.nav-link
+    color: $gray-500
+    &:hover
+      color: $white
+      border-bottom: 1px solid $white
+    &.disabled
+      &:hover
+        color: $gray-500
+        border-bottom: 0
+  .navbar-dark .navbar-nav .nav-link.disabled
+    color: $gray-500 
 
 .navbar-collapse
   flex-direction: row-reverse
+  &>div
+    transition: 0s all
+
+.navbar-expand-md .navbar-nav .nav-item:last-child .nav-link
+  margin-right: 0
+
+
+/*------------------------------------*/
+/* RWD Navbar-collapse 
+/*------------------------------------*/ 
+body.hidden
+  height: 100vh
+  overflow: hidden
+  
+.mobile
+  .navbar-collapse 
+    +size(100vw, 100vh)
+    background-color: $white
+    flex-direction: row
+    position: fixed
+    top: 0
+    left: 0
+    .navbar-nav
+      height: 100%
+      text-align: center
+      justify-content: center
+      .nav-link
+        color: $black
+        font-size: 12vmin
+        font-weight: bold
+  .nav-item 
+    &:nth-child(1)
+      &::before
+        display: none
+  &.navbar-light, &.navbar-dark 
+    .navbar-toggler-icon
+      background-image: url('../images/icon-close.svg')
+    .navbar-nav .nav-link.disabled
+      display: none
+
+.header-index
+  .nav-item 
+    &:nth-child(1)
+      &::before
+        content: url('../images/icon-navi_item_dot.svg') 
