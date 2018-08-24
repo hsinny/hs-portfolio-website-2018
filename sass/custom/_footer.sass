@@ -6,25 +6,27 @@
   .footer-link       // ul
     padding: 0       // 清除 ul 預設樣式
     margin: 0        // 清除 ul 預設樣式
-    text-align: right
+    list-style: none
+    display: flex
+    justify-content: flex-end
     border-top: 1px solid $gray-500 
     border-bottom: 1px solid $gray-500 
   .footer-link-icon
-    width: 58px
-    display: inline-block
+    width: 62px
     border-left: 1px solid $gray-500
     padding: 1rem
+  [class*="icon-"]
+    &:after 
+      display: block
+      transform: translateY(4px)
   .icon-github
     &:after 
-      +size(30px)
       content: url(../images/icon-github.svg)
   .icon-codepen
     &:after 
-      +size(30px)
       content: url(../images/icon-codepen.svg)
   .icon-mail
     &:after 
-      +size(30px)
       content: url(../images/icon-mail.svg)
   .footer-txt
     font-weight: 500
@@ -39,3 +41,35 @@
   font-size: 12px
   text-align: right
   padding: 1rem
+
+@media (max-width: 1199px)
+  .footer
+    .footer-link-icon
+      width: 42px
+      padding: .75rem
+    .footer-txt
+      margin-top: 1rem
+  .copyright 
+    padding: .75rem
+
+@media (max-width: 639px)
+  .footer
+    .footer-txt
+      height: 3rem
+      line-height: 3rem
+      text-align: center
+      margin: 0
+      transform: translateX(0)
+      position: relative
+      left: 0
+    .footer-link       
+      justify-content: center
+    .footer-link-icon
+      width: 62px
+      padding: .5rem 1rem
+      &:last-child
+        border-right: 1px solid $gray-500
+    .copyright 
+      color: $gray-700
+      text-align: center 
+      padding: .5rem 

@@ -10840,25 +10840,31 @@ body.hidden {
   .footer .footer-link {
     padding: 0;
     margin: 0;
-    text-align: right;
+    list-style: none;
+    display: -webkit-box;
+    display: -webkit-flex;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: end;
+    -webkit-justify-content: flex-end;
+    -ms-flex-pack: end;
+    justify-content: flex-end;
     border-top: 1px solid #6c757d;
     border-bottom: 1px solid #6c757d; }
   .footer .footer-link-icon {
-    width: 58px;
-    display: inline-block;
+    width: 62px;
     border-left: 1px solid #6c757d;
     padding: 1rem; }
+  .footer [class*="icon-"]:after {
+    display: block;
+    -webkit-transform: translateY(4px);
+    -ms-transform: translateY(4px);
+    transform: translateY(4px); }
   .footer .icon-github:after {
-    width: 30px;
-    height: 30px;
     content: url(../images/icon-github.svg); }
   .footer .icon-codepen:after {
-    width: 30px;
-    height: 30px;
     content: url(../images/icon-codepen.svg); }
   .footer .icon-mail:after {
-    width: 30px;
-    height: 30px;
     content: url(../images/icon-mail.svg); }
   .footer .footer-txt {
     font-weight: 500;
@@ -10875,6 +10881,41 @@ body.hidden {
   font-size: 12px;
   text-align: right;
   padding: 1rem; }
+
+@media (max-width: 1199px) {
+  .footer .footer-link-icon {
+    width: 42px;
+    padding: .75rem; }
+  .footer .footer-txt {
+    margin-top: 1rem; }
+  .copyright {
+    padding: .75rem; } }
+
+@media (max-width: 639px) {
+  .footer .footer-txt {
+    height: 3rem;
+    line-height: 3rem;
+    text-align: center;
+    margin: 0;
+    -webkit-transform: translateX(0);
+    -ms-transform: translateX(0);
+    transform: translateX(0);
+    position: relative;
+    left: 0; }
+  .footer .footer-link {
+    -webkit-box-pack: center;
+    -webkit-justify-content: center;
+    -ms-flex-pack: center;
+    justify-content: center; }
+  .footer .footer-link-icon {
+    width: 62px;
+    padding: .5rem 1rem; }
+    .footer .footer-link-icon:last-child {
+      border-right: 1px solid #6c757d; }
+  .footer .copyright {
+    color: #343a40;
+    text-align: center;
+    padding: .5rem; } }
 
 /* 1rem = 16px  margin / padding 單位都用 rem */
 /*------------------------------------*/
