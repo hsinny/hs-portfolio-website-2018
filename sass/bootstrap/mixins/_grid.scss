@@ -8,7 +8,7 @@
   padding-left: ($grid-gutter-width / 2);
   margin-right: auto;
   margin-left: auto;
-  @media (max-width: map-get($grid-breakpoints, sm)) {
+  @media (max-width: map-get($grid-breakpoints, md)) {
     padding-right: ($grid-gutter-width / 4);
     padding-left: ($grid-gutter-width / 4);
   }

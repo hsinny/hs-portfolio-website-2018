@@ -125,13 +125,8 @@ $(document).ready(function () {
         $('.workImg').css({                        // 作品圖容器的高
           height: setHeight * 2
         });
-
-        // $('.workImg-img').css({                    // 作品圖的高
-        //   height: setHeight * 2
-        // });
-
       });
-    } else if ((window.innerWidth < 992) && (window.innerWidth >= 640)) {
+    } else {  
       $item.each(function () {
         var setHeight = (window.innerWidth) / 2;   // 50%   setHeight 正方形的高
        
@@ -144,28 +139,6 @@ $(document).ready(function () {
         });
         
         $('.workImg').css({                       // 作品圖容器的高
-          height: setHeight * 2
-        });
-
-        // $('.workImg-img').css({                   // 作品圖
-        //   width: setHeight * 4,
-        //   height: setHeight * 2
-        // });
-
-      });
-    } else {
-      $item.each(function () {
-        var setHeight = (window.innerWidth);  // 100% 
-
-        $(this).css({
-          height: setHeight / 2               // a.work-list-item
-        });
-
-        $('.work .work-list').css({           // li 的高 
-          height: setHeight / 2
-        });
- 
-        $('.workImg').css({                  // 作品圖容器的高
           height: setHeight * 2
         });
       });
