@@ -47,14 +47,20 @@
     padding:
       top: 3rem
       bottom: 3rem
+  .section-title, .section-title-cn
+    height: 90px
+    line-height: 90px
 
 @media (max-width: 767px)
+  .section:last-child 
+    margin-bottom: 1rem
+
   .section-title, .section-title-cn
     height: 80px
     line-height: 80px
   
   .section-subtitle
-    margin-bottom: 1.5rem
+    margin-bottom: 1rem
     
 
 /*------------------------------------*/
@@ -66,28 +72,45 @@
   overflow: hidden
   position: relative
   .banner-txt
+    width: 61%
+    height: 30vh
+    padding: 5rem 10rem
     margin: 0 auto
     position: absolute
     top: 50%
     transform: translateY(-50%)
     z-index: 1
+    @media (max-width: 1599px)
+      top: 40%
+    @media (max-width: 1439px)
+      padding-right: 4rem
+      padding-left: 4rem
+    @media (max-width: 1199px)
+      width: 100%
+      top: 50%
+    @media (max-width: 767px)
+      padding: 1rem
     .banner-txt-title
       +font-title() 
       margin-bottom: 4rem
+      @media (max-width: 767px)
+        margin-bottom: 1rem
     .banner-txt-subtitle
       +font-subtitle() 
       @extend %h3 
-      width: 60%
+      width: 100%
 
 .innerPage
   .banner
     color: $black
     height: calc(100vh - 110px)
   .banner-txt
-    width: 82%
+    width: 70% // 82%
     padding: 5rem 10rem
     .banner-txt-title
       margin-bottom: 2rem
+    .banner-txt-subtitle
+      width: 60%
   .banner-img
     width: 50%
     overflow: hidden
@@ -139,7 +162,7 @@
   flex-wrap: wrap
   padding: 0     // 清除 ul 預設樣式
   margin: 0      // 清除 ul 預設樣式
-  margin-bottom: 2rem
+  // margin-bottom: 2rem
   .work-list     // li
     width: 25%   // 一列4個
     height: 100%
@@ -175,20 +198,11 @@ a.work-list-item
   overflow: hidden
   padding: 2rem
   transition: all 1.5s
-  &:hover
+  &:hover, &.active
     background-color: rgba($gray-900, 0.8)
     .title
       &::after
-        content: attr(data-title)
-        font-size: 240px
-        margin-top: 4rem
-        position: absolute
-        left: 50%
-        transform: translateX(-50%)
-  &.active
-    background-color: rgba($gray-900, 0.8)
-    .title
-      &::after
+        display: none
         content: attr(data-title)
         font-size: 240px
         margin-top: 4rem
@@ -209,9 +223,13 @@ a.work-list-item
     color: $gray-400
     font-weight: 300
 
+.workImgWrap
+  width: calc(100% - 60px)
+  position: absolute
+
 // 作品圖
 .workImg
-  width: calc(100% - 60px)  // 寬度不等於 relective 元件的問題點？
+  width: 100%   // 寬度不等於 relective 元件的問題點？ => 父層沒有給寬度
   overflow: hidden
   position: absolute
   top: 0
@@ -229,6 +247,49 @@ a.work-list-item
   img.workImg-img
     height: 100%
 
+@media (max-width: 1599px)
+  .work-list-item
+    padding: 1rem
+    .title
+      font-size: 1.25rem
+    .subtitle
+      font-size: 1rem
+    .number
+      font-size: .75rem
+    // &:hover, &.active
+    //   .title
+    //     &::after
+    //       font-size: 160px
+    //       margin-top: 3rem
+
+@media (max-width: 1439px)
+  .work-list-item
+    .title
+      font-size: 1.15rem
+    .subtitle
+      font-size: 0.9rem
+    .number
+      font-size: .75rem
+    // &:hover, &.active
+    //   .title
+    //     &::after
+    //       font-size: 120px
+    //       margin-top: 3rem
+
+@media (max-width: 1199px)
+  .work-list-item
+    .title
+      font-size: 1rem
+      margin-top: 1rem
+    .subtitle
+      font-size: 0.8rem
+    .number
+      font-size: .75rem
+    // &:hover, &.active
+    //   .title
+    //     &::after
+    //       font-size: 80px
+    //       margin-top: 3rem
 
 @media (max-width: 991px)
   .work 
@@ -238,12 +299,35 @@ a.work-list-item
         border-right: 0
         .work-list-item
           transform: translateY(0)
-          
-@media (max-width: 639px)
-  .work 
-    .work-list 
-      width: 100%
 
+  .work-list-item
+    padding: 2rem
+    // &:hover, &.active
+    //   .title
+    //     &::after
+    //       font-size: 240px
+    //       margin-top: 1rem
+    .title
+      margin-top: 2rem
+          
+@media (max-width: 767px)
+  .work-list-item
+    padding: 1rem
+    .title
+      font-size: .75rem
+      margin-top: 1.25rem
+    .subtitle
+      font-size: .75rem
+    .number
+      font-size: .75rem
+    &:hover, &.active
+      .title
+        &::after
+          display: none
+
+  .workImgWrap
+    width: calc(100% - 30px)
+  
 
 /*------------------------------------*/
 /*  Works - Detail
@@ -543,17 +627,24 @@ a.work-list-item
         display: inline-block
         margin-left: 1rem
         animation: caret 0.5s steps(1) infinite
+        @media (max-width: 1199px)
+          height: 48px
+        @media (max-width: 991px)
+          height: 36px
+        @media (max-width: 767px)
+          height: 24px
       &.finish:after
         display: none
     .banner-txt-subtitle
       display: none
       &:after
         content: ''
-        +size(1px, 20px)
+        +size(1px, 1.5rem)
         background-color: $gray-100
         display: inline-block
-        margin-left: 1rem
-        animation: caret 1s steps(1) infinite
+        margin-left: 0.5rem
+        transform: translateY(4px)
+        animation: caret 0.5s steps(1) infinite
 
 // 插入符號
 @keyframes caret
