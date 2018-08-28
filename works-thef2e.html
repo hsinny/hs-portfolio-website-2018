@@ -52,9 +52,9 @@
   </header>
   <!-- Content -->
   <main class="innerPage">
-    <section class="section bg-center">
+    <section class="section">
       <div class="container-fluid">
-        <div class="row">
+        <div class="row no-gutters">
           <div class="col-lg-12">
             <div class="banner">
               <div class="banner-txt">
@@ -62,7 +62,6 @@
                 <h2 class="banner-txt-subtitle" data-aos="fade-up" data-aos-delay="600">為期九週的前端挑戰活動，一週挑戰一個前端主題，挑戰者可登入查詢自己每週的投稿紀錄</h2>
               </div>
               <div class="banner-img bg-center" style="background-image: url(images/works-thef2e-01.jpg)" data-aos="fade-up" data-aos-delay="900">
-                <!-- <img src="images/works-thef2e-01.jpg" alt=""> -->
               </div>
             </div>
           </div>
@@ -72,7 +71,7 @@
    <!-- 作品介紹 -->
     <section class="section">
       <div class="container-fluid">
-        <div class="row">
+        <div class="row no-gutters">
           <div class="col-12 bg-white">
             <h3 class="section-title">WORKS</h3>
             <h3 class="section-title-cn">作品介紹</h3>
@@ -87,13 +86,18 @@
               <div class="col-md-12 col-lg-6" data-aos="fade-up" data-aos-delay="600">
                 <div class="detail">
                   <div class="detail-header">
-                    <div>
+                    <div class="detail-header-txt">
                       <h2 class="detail-header-title">The F2E Challenge</h2>
                       <h3 class="detail-header-subtitle">THE F2E 挑戰紀錄查詢</h3>
                     </div>
-                    <a class="detail-header-link" href="https://hsinny.github.io/06-Form_Validation/" target="_blank" rel="nofollow">
-                      <img class="icon-work-link" src="images/icon-link.svg" width="50" height="50" alt="">
-                    </a>
+                    <div class="detail-header-linkGroup">
+                      <a class="detail-header-link" href="https://hsinny.github.io/06-Form_Validation/" target="_blank" rel="nofollow">
+                        <img class="icon-work-link" src="images/icon-link.svg" width="40" height="40" alt="">
+                      </a>
+                      <a class="detail-header-link" href="https://github.com/Hsinny/06-Form_Validation" target="_blank" rel="nofollow">
+                        <img class="icon-work-link" src="images/icon-link-github.svg" width="40" height="40" alt="">
+                      </a>
+                    </div>
                   </div>
                   <!-- Description -->
                   <dl class="description">
@@ -118,12 +122,6 @@
                         <li>介接活動單位的 API ，顯示登入者每週的投稿記錄 <em><small>(無報名者可填寫註冊表單進入查看，非真實註冊)</small></em></li>
                       </ul>
                     </dd>
-                    <!-- <dt>UI / UX 規劃</dt>
-                    <dd>
-                      <ul class="ulList">
-                        <li></li>
-                      </ul>
-                    </dd> -->
                     <dt>製作年度</dt>
                     <dd>July, 2018</dd>
                   </dl>
@@ -163,14 +161,13 @@
                     表單能蒐集使用者的資訊，利用「正規表示式」提升自表單中取得資訊的正確性。
                 </dl>
               </div>
-              <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
-                <img class="img-fluid" src="images/..." alt="">
+              <div class="col-lg-6 mt-3" data-aos="fade-up" data-aos-delay="300">
+                <video class="img-fluid" src="images/works-form.mp4" controls autoplay></video>
               </div>
               <div class="col-lg-6" data-aos="fade-up" data-aos-delay="600">
                 <dl class="description mb-3">
-                  <dt>優化項目</dt>
+                  <dt>Loading State</dt>
                   <dd>
-                    <h5 class="dd-title">Loading State</h5>
                     在等待伺服器回傳資料顯示到畫面時時，啟動 Loading 動畫，提供使用者輸入回饋。減少因為等待數秒而引起的煩躁，延長使用者願意等待的時間。
                   </dd>
                 </dl>

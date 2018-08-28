@@ -6986,7 +6986,6 @@ tbody.collapse.show {
   text-align: center;
   white-space: nowrap;
   vertical-align: baseline;
-  margin-right: 8px;
   border-radius: 0.25rem; }
   .badge:empty {
     display: none; }
@@ -10716,6 +10715,9 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
   background-position: center center; }
+  @media (max-width: 1199px) {
+    .bg-center {
+      background-attachment: scroll; } }
 
 .img-shadow {
   -webkit-box-shadow: 0 0 32px 8px rgba(108, 117, 125, 0.2), 0 2px 16px 4px rgba(108, 117, 125, 0.1);
@@ -10730,6 +10732,9 @@ body {
 /*------------------------------------*/
 .navbar {
   z-index: 999; }
+  @media (max-width: 991px) {
+    .navbar {
+      padding: 1rem; } }
 
 .navbar-toggler {
   border: 0;
@@ -10870,9 +10875,8 @@ body.hidden {
   .footer .footer-link-icon {
     width: 62px;
     border-left: 1px solid #6c757d;
-    padding: 1rem; }
+    padding: 16px 1rem 10px; }
   .footer [class*="icon-"]:after {
-    display: block;
     -webkit-transform: translateY(4px);
     -ms-transform: translateY(4px);
     transform: translateY(4px); }
@@ -10901,7 +10905,7 @@ body.hidden {
 @media (max-width: 1199px) {
   .footer .footer-link-icon {
     width: 42px;
-    padding: .75rem; }
+    padding: .75rem .75rem .25rem; }
   .footer .footer-txt {
     margin-top: 1rem; }
   .copyright {
@@ -10925,7 +10929,7 @@ body.hidden {
     justify-content: center; }
   .footer .footer-link-icon {
     width: 62px;
-    padding: .5rem 1rem; }
+    padding: .5rem 1rem .15rem; }
     .footer .footer-link-icon:last-child {
       border-right: 1px solid #6c757d; }
   .footer .copyright {
@@ -11018,6 +11022,7 @@ body.hidden {
     @media (max-width: 1199px) {
       .banner .banner-txt {
         width: 100%;
+        height: auto;
         top: 50%; } }
     @media (max-width: 767px) {
       .banner .banner-txt {
@@ -11063,14 +11068,13 @@ body.hidden {
   .innerPage .banner-txt {
     width: 100%;
     padding-bottom: 0rem;
-    margin-bottom: 2rem;
     position: relative;
     top: 0;
     -webkit-transform: translateY(0);
     -ms-transform: translateY(0);
     transform: translateY(0); }
   .innerPage .banner-img {
-    width: 87%;
+    width: 100%;
     height: 60vh;
     margin: 0 auto;
     float: none; } }
@@ -11079,13 +11083,11 @@ body.hidden {
   .innerPage .banner {
     padding-top: 2rem; }
   .innerPage .banner-txt {
-    padding: 0; }
+    padding: 1rem; }
     .innerPage .banner-txt .banner-txt-title {
       margin-bottom: 0.5rem; }
     .innerPage .banner-txt .banner-txt-subtitle {
-      width: 100%; }
-  .innerPage .banner-img {
-    width: 100%; } }
+      width: 100%; } }
 
 /*------------------------------------*/
 /*  Index Works */
@@ -11256,6 +11258,11 @@ a.work-list-item {
   .detail .detail-header .detail-header-subtitle {
     color: #343a40;
     font-weight: 300; }
+  .detail .detail-header .detail-header-txt {
+    width: calc(100% - 100px); }
+  .detail .detail-header .detail-header-linkGroup {
+    width: 100px;
+    text-align: right; }
 
 .detail .icon-work-link {
   margin-top: 5px; }
@@ -11281,10 +11288,25 @@ a.work-list-item {
 
 @media (max-width: 1199px) {
   .detail, .description {
-    margin-top: 2rem; }
+    margin-top: 2rem; } }
+
+@media (max-width: 639px) {
+  .detail .detail-header {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -webkit-flex-direction: column;
+    -ms-flex-direction: column;
+    flex-direction: column; }
+    .detail .detail-header .detail-header-txt {
+      width: 100%; }
+    .detail .detail-header .detail-header-linkGroup {
+      text-align: left; }
   .detail .icon-work-link {
-    width: 40px;
-    height: 40px; } }
+    width: 30px;
+    height: 30px;
+    margin-right: 0.5rem; }
+  .ulList {
+    -webkit-padding-start: 1.5rem; } }
 
 /*------------------------------------*/
 /* About */
@@ -11433,6 +11455,7 @@ a.work-list-item {
   height: 430px;
   border: none;
   border-right: 1px solid #343a40;
+  border-bottom: 1px solid #343a40;
   -webkit-transition: 1s all;
   -o-transition: 1s all;
   transition: 1s all;
