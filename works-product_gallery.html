@@ -25,7 +25,9 @@
   <link rel="stylesheet" href="css/style-all.css">
   <!-- Mixpanel -->
   <script src="js/mixpanel.js"></script>
-  <script>mixpanel.track("page-works-productGallery");</script>
+  <script>
+    mixpanel.track("viewContent", { "Page": "Product Gallery" });
+  </script>
 </head>
 <body>
   <!-- Navi -->
@@ -182,6 +184,8 @@
   <script src="js/jquery-3.3.1.min.js"></script>
   <script src="js/popper.min.js"></script>
   <script src="js/bootstrap.js"></script>
+  <script src="js/jquery.scrolldepth.min.js"></script>
+  <script src="js/jquery.scrolldepth-custom.js"></script>
   <script src="js/aos.min.js"></script>
   <script src="js/main.js"></script>
 </body>

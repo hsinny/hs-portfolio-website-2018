@@ -25,7 +25,9 @@
   <link rel="stylesheet" href="css/style-all.css">
   <!-- Mixpanel -->
   <script src="js/mixpanel.js"></script>
-  <script>mixpanel.track("page-worksList");</script>
+  <script>
+    mixpanel.track("pageView", { "Page": "Works List" });
+  </script>
 </head>
 <body>
   <!-- Navi -->
@@ -66,7 +68,7 @@
         </div>
         <div class="row no-gutters bg-dark">
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="works-typhoon.html">
+            <a class="works-link" href="works-typhoon.html">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-typhoon-01.jpg" alt="">
@@ -85,7 +87,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="works-thef2e.html">
+            <a class="works-link" href="works-thef2e.html">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-thef2e-01.jpg" alt="">
@@ -104,7 +106,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="https://hsinny.github.io/01-Todo_List/" class="outLink" target="_blank">
+            <a href="https://hsinny.github.io/01-Todo_List/" class="listOutlink" target="_blank" data-work="todolist">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-todolist-00.jpg" alt="">
@@ -142,7 +144,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="http://www.cw-team.com.tw" class="outLink" target="_blank" rel="nofollow">
+            <a href="http://www.cw-team.com.tw" class="listOutlink" target="_blank" rel="nofollow" data-work="cwTeam">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-cw_team-00.jpg" alt="">
@@ -163,7 +165,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="http://palmary.com" class="outLink" target="_blank" rel="nofollow">
+            <a href="http://palmary.com" class="listOutlink" target="_blank" rel="nofollow" data-work="palmary">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-palmary-00.jpg" alt="">
@@ -185,7 +187,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="http://www.fong-chuan.com/en" class="outLink" target="_blank" rel="nofollow">
+            <a href="http://www.fong-chuan.com/en" class="listOutlink" target="_blank" rel="nofollow" data-work="fongChuan">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-fong_chuan-00.jpg" alt="">
@@ -207,7 +209,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="http://www.autoclaws.com" class="outLink" target="_blank" rel="nofollow">
+            <a href="http://www.autoclaws.com" class="listOutlink" target="_blank" rel="nofollow" data-work="autoclaws">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-autoclaws-00.jpg" alt="">
@@ -229,7 +231,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="http://www.facemayplastic.com" class="outLink" target="_blank" rel="nofollow">
+            <a href="http://www.facemayplastic.com" class="listOutlink" target="_blank" rel="nofollow" data-work="facemay">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-facemay-00.jpg" alt="">
@@ -251,7 +253,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="https://mcwecare.aonirich.com" class="outLink" target="_blank" rel="nofollow">
+            <a href="https://mcwecare.aonirich.com" class="listOutlink" target="_blank" rel="nofollow" data-work="mcCare">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-mccare-00.jpg" alt="">
@@ -295,7 +297,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="https://www.slgear.com.tw" class="outLink" target="_blank" rel="nofollow">
+            <a href="https://www.slgear.com.tw" class="listOutlink" target="_blank" rel="nofollow" data-work="slgear">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-sunlung-00.jpg" alt="">
@@ -316,7 +318,7 @@
             </a>
           </div>
           <div class="col-sm-6 col-lg-4 col-xl-3">
-            <a href="http://foodcastle.com.tw" class="outLink" target="_blank" rel="nofollow">
+            <a href="http://foodcastle.com.tw" class="listOutlink" target="_blank" rel="nofollow" data-work="foodCastle">
               <div class="card">
                 <div class="card-img">
                   <img class="card-img-top" src="images/works-foodcastle-00.jpg" alt="">
@@ -358,6 +360,8 @@
   <script src="js/jquery-3.3.1.min.js"></script>
   <script src="js/popper.min.js"></script>
   <script src="js/bootstrap.js"></script>
+  <script src="js/jquery.scrolldepth.min.js"></script>
+  <script src="js/jquery.scrolldepth-custom.js"></script>
   <script src="js/aos.min.js"></script>
   <script src="js/main.js"></script>
 </body>
