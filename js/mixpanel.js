@@ -14,13 +14,13 @@
     }; a.__SV = 1.2; b = e.createElement("script"); b.type = "text/javascript"; b.async = !0; b.src = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL ? MIXPANEL_CUSTOM_LIB_URL : "file:" === e.location.protocol && "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//) ? "https://cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js" : "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js"; c = e.getElementsByTagName("script")[0]; c.parentNode.insertBefore(b, c)
   }
 })(document, window.mixpanel || []);
-mixpanel.init("7996bbeed5a57277a757f73345b0c84a");
+mixpanel.init("68a73b619e0a0a6c4fc230b9ebf9d0ff");
 
 
 /*========================================================*/
 /* 事件追蹤
 /*========================================================*/
-window.addEventListener('load', function(e){
+window.addEventListener('load', function (e) {
 
   /*========================================================*/
   /* 頁面共用的事件追蹤
@@ -29,7 +29,7 @@ window.addEventListener('load', function(e){
   bodyEl.addEventListener('click', function (e) {
     var className = e.srcElement.className;
     switch (className) {
-      case 'nav-link': 
+      case 'nav-link':
         mixpanel.track('navi-link');        // 追蹤 navi 點擊
         break;
       case 'icon-github':
@@ -46,9 +46,9 @@ window.addEventListener('load', function(e){
 
 
   /*========================================================*/
-  /* 追蹤 index works item 點擊
+  /* 追蹤首頁精選作品點閱
   /*========================================================*/
-  if (document.querySelector('.work')){
+  if (document.querySelector('.work')) {
     var indexWorks = document.querySelector('.work');
     indexWorks.addEventListener('click', function (e) {
       var classList = e.target.classList;
@@ -68,10 +68,10 @@ window.addEventListener('load', function(e){
       }
     }, false);
   }
-  
+
 
   /*========================================================*/
-  /* 追蹤 work detail outlink  點擊
+  /* 追蹤作品明細內外連結點閱
   /*========================================================*/
   if (document.querySelector('.detail-header-linkGroup')) {
     var workoutLink = document.querySelector('.detail-header-linkGroup');
@@ -124,14 +124,14 @@ window.addEventListener('load', function(e){
 
 
   /*========================================================*/
-  /* 追蹤 works list outlink 點擊
+  /* 追蹤作品列表點閱
   /*========================================================*/
   if (document.querySelector('.works')) {
     var worksListPage = document.querySelector('.works');
-    worksListPage.addEventListener('click',function(e){
+    worksListPage.addEventListener('click', function (e) {
       var targetPath = targetElPath(e, 'A');                   // 回傳一陣列
-      for (let i = 0; i < targetPath.length; i++){
-        if (targetPath[i].className === 'listOutlink'){        // 樹狀上有外連結元件
+      for (let i = 0; i < targetPath.length; i++) {
+        if (targetPath[i].className === 'listOutlink') {        // 樹狀上有外連結元件
           var workName = targetPath[i].dataset.work;
           mixpanel.track(workName);
           break;
@@ -139,18 +139,18 @@ window.addEventListener('load', function(e){
       }
     }, false);
   }
-  
+
   /*===================================================================*/
   /* 儲存點擊元件往上層的樹狀節點
   /* MouseEvent.path
   /* safari 無效， chrome 支援
   /*===================================================================*/
   function targetElPath(mouseEvent, nodeName) {     //  參數 nodeName 可用可不用，不用的話統一往上追溯到 window 節點
-    
+
     var path = [];
     // 如果不支援 MouseEvent.path 
     if (!("path" in Event.prototype)) {
-      
+
       var currentElem = mouseEvent.target;
       do {
         path.push(currentElem);
