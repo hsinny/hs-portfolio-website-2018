@@ -13,13 +13,13 @@ jQuery.scrollDepth({
       if (event === 'ScrollDistance') {
         switch (percent) {
           case '75%':
-            mixpanel.track("pageView-75%");
+            mixpanel.track("viewPercent-75%");
             break;
           case '50%':
-            mixpanel.track("pageView-50%");
+            mixpanel.track("viewPercent-50%");
             break;
           case '25%':
-            mixpanel.track("pageView-25%");
+            mixpanel.track("viewPercent-25%");
             break;
         };
       };
