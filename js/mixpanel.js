@@ -1,165 +1,28 @@
-/*========================================================*/
-/* mixpanel 追蹤碼
-/*========================================================*/
-(function (e, a) {
+(function (c, a) {
   if (!a.__SV) {
-    var b = window; try { var c, l, i, j = b.location, g = j.hash; c = function (a, b) { return (l = a.match(RegExp(b + "=([^&]*)"))) ? l[1] : null }; g && c(g, "state") && (i = JSON.parse(decodeURIComponent(c(g, "state"))), "mpeditor" === i.action && (b.sessionStorage.setItem("_mpcehash", g), history.replaceState(i.desiredHash || "", e.title, j.pathname + j.search))) } catch (m) { } var k, h; window.mixpanel = a; a._i = []; a.init = function (b, c, f) {
-      function e(b, a) {
-        var c = a.split("."); 2 == c.length && (b = b[c[0]], a = c[1]); b[a] = function () {
-          b.push([a].concat(Array.prototype.slice.call(arguments,
+    var b = window; try { var n, k, l = b.location, g = l.hash; var d = function (a, b) { return (n = a.match(RegExp(b + "=([^&]*)"))) ? n[1] : null }; g && d(g, "state") && (k = JSON.parse(decodeURIComponent(d(g, "state"))), "mpeditor" === k.action && (b.sessionStorage.setItem("_mpcehash", g), history.replaceState(k.desiredHash || "", c.title, l.pathname + l.search))) } catch (p) { } var m, h; window.mixpanel = a; a._i = []; a.init = function (b, c, f) {
+      function d(a, b) {
+        var c = b.split("."); 2 == c.length && (a = a[c[0]], b = c[1]); a[b] = function () {
+          a.push([b].concat(Array.prototype.slice.call(arguments,
             0)))
         }
-      } var d = a; "undefined" !== typeof f ? d = a[f] = [] : f = "mixpanel"; d.people = d.people || []; d.toString = function (b) { var a = "mixpanel"; "mixpanel" !== f && (a += "." + f); b || (a += " (stub)"); return a }; d.people.toString = function () { return d.toString(1) + ".people (stub)" }; k = "disable time_event track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user".split(" ");
-      for (h = 0; h < k.length; h++)e(d, k[h]); a._i.push([b, c, f])
-    }; a.__SV = 1.2; b = e.createElement("script"); b.type = "text/javascript"; b.async = !0; b.src = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL ? MIXPANEL_CUSTOM_LIB_URL : "file:" === e.location.protocol && "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//) ? "https://cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js" : "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js"; c = e.getElementsByTagName("script")[0]; c.parentNode.insertBefore(b, c)
+      } var e = a; "undefined" !== typeof f ? e = a[f] = [] : f = "mixpanel"; e.people = e.people || []; e.toString = function (a) { var b = "mixpanel"; "mixpanel" !== f && (b += "." + f); a || (b += " (stub)"); return b }; e.people.toString = function () { return e.toString(1) + ".people (stub)" }; m = "disable time_event track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user".split(" ");
+      for (h = 0; h < m.length; h++)d(e, m[h]); a._i.push([b, c, f])
+    }; a.__SV = 1.2; b = c.createElement("script"); b.type = "text/javascript"; b.async = !0; b.src = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL ? MIXPANEL_CUSTOM_LIB_URL : "file:" === c.location.protocol && "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//) ? "https://cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js" : "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js"; d = c.getElementsByTagName("script")[0]; d.parentNode.insertBefore(b, d)
   }
 })(document, window.mixpanel || []);
 mixpanel.init("68a73b619e0a0a6c4fc230b9ebf9d0ff");
-
-
-/*========================================================*/
-/* 事件追蹤
-/*========================================================*/
-window.addEventListener('load', function (e) {
-
-  /*========================================================*/
-  /* 頁面共用的事件追蹤
-  /*========================================================*/
-  var bodyEl = document.querySelector('body');
-  bodyEl.addEventListener('click', function (e) {
-    var className = e.srcElement.className;
-    switch (className) {
-      case 'nav-link':
-        mixpanel.track('navi-link');        // 追蹤 navi 點擊
-        break;
-      case 'icon-github':
-        mixpanel.track('footer-github');    // 追蹤 footer 點擊
-        break;
-      case 'icon-codepen':
-        mixpanel.track('footer-codepen');
-        break;
-      case 'icon-mail':
-        mixpanel.track('footer-mail');
-        break;
+window.addEventListener("load", function (c) {
+  document.querySelector("body").addEventListener("click", function (a) { switch (a.srcElement.className) { case "nav-link": mixpanel.track("navi-link"); break; case "icon-github": mixpanel.track("footer-github"); break; case "icon-codepen": mixpanel.track("footer-codepen"); break; case "icon-mail": mixpanel.track("footer-mail") } }, !1); document.querySelector(".work") && document.querySelector(".work").addEventListener("click", function (a) {
+    a = a.target.classList; for (var b = 0; b < a.length; b++)switch (a[b]) {
+      case "work-list-item": mixpanel.track("index-work-link");
+        break; case "title": mixpanel.track("index-work-link"); break; case "subtitle": mixpanel.track("index-work-link")
     }
-  }, false);
-
-
-  /*========================================================*/
-  /* 追蹤首頁精選作品點閱
-  /*========================================================*/
-  if (document.querySelector('.work')) {
-    var indexWorks = document.querySelector('.work');
-    indexWorks.addEventListener('click', function (e) {
-      var classList = e.target.classList;
-      for (let i = 0; i < classList.length; i++) {
-        var className = classList[i];
-        switch (className) {
-          case 'work-list-item':
-            mixpanel.track('index-work-link');
-            break;
-          case 'title':
-            mixpanel.track('index-work-link');
-            break;
-          case 'subtitle':
-            mixpanel.track('index-work-link');
-            break;
-        }
-      }
-    }, false);
-  }
-
-
-  /*========================================================*/
-  /* 追蹤作品明細內外連結點閱
-  /*========================================================*/
-  if (document.querySelector('.detail-header-linkGroup')) {
-    var workoutLink = document.querySelector('.detail-header-linkGroup');
-    workoutLink.addEventListener('click', function (e) {
-      var classList = e.target.classList;
-      for (let i = 0; i < classList.length; i++) {
-        var className = classList[i];
-        switch (className) {
-          case 'detail-header-link':
-            mixpanel.track('detail-out-link');
-            break;
-          case 'icon-work-link':
-            mixpanel.track('detail-out-link');
-            break;
-        }
-      }
-    }, false);
-  }
-
-
-  /*========================================================*/
-  /* 追蹤表單
-  /*========================================================*/
-  if (document.querySelector('form')) {
-    var form = document.querySelector('form');
-    form.addEventListener('click', function (e) {
-      var classList = e.target.classList;
-      for (let i = 0; i < classList.length; i++) {
-        var className = classList[i];
-        switch (className) {
-          case 'form-name':
-            mixpanel.track('form-name');
-            break;
-          case 'form-phone':
-            mixpanel.track('form-phone');
-            break;
-          case 'form-email':
-            mixpanel.track('form-email');
-            break;
-          case 'form-message':
-            mixpanel.track('form-message');
-            break;
-          case 'btn-submit':
-            mixpanel.track('form-submit');
-            break;
-        }
-      }
-    }, false);
-  }
-
-
-  /*========================================================*/
-  /* 追蹤作品列表點閱
-  /*========================================================*/
-  if (document.querySelector('.works')) {
-    var worksListPage = document.querySelector('.works');
-    worksListPage.addEventListener('click', function (e) {
-      var targetPath = targetElPath(e, 'A');                   // 回傳一陣列
-      for (let i = 0; i < targetPath.length; i++) {
-        if (targetPath[i].className === 'listOutlink') {        // 樹狀上有外連結元件
-          var workName = targetPath[i].dataset.work;
-          mixpanel.track(workName);
-          break;
-        }
-      }
-    }, false);
-  }
-
-  /*===================================================================*/
-  /* 儲存點擊元件往上層的樹狀節點
-  /* MouseEvent.path
-  /* safari 無效， chrome 支援
-  /*===================================================================*/
-  function targetElPath(mouseEvent, nodeName) {     //  參數 nodeName 可用可不用，不用的話統一往上追溯到 window 節點
-
-    var path = [];
-    // 如果不支援 MouseEvent.path 
-    if (!("path" in Event.prototype)) {
-
-      var currentElem = mouseEvent.target;
-      do {
-        path.push(currentElem);
-        currentElem = currentElem.parentElement;
-      } while (currentElem.nodeName !== nodeName);  // 到傳入的節點( nodeName )結束不往上儲存
-    } else {
-      var path = mouseEvent.path;                   // .path 此元件的樹狀路徑，為一陣列，往上追溯到 window 節點 
-    }
-    return path;
-  }
-
-}, false);  // End window.addEventListener()
+  }, !1); document.querySelector(".detail-header-linkGroup") && document.querySelector(".detail-header-linkGroup").addEventListener("click", function (a) { a = a.target.classList; for (var b = 0; b < a.length; b++)switch (a[b]) { case "detail-header-link": mixpanel.track("detail-out-link"); break; case "icon-work-link": mixpanel.track("detail-out-link") } }, !1); document.querySelector("form") && document.querySelector("form").addEventListener("click",
+    function (a) { a = a.target.classList; for (var b = 0; b < a.length; b++)switch (a[b]) { case "form-name": mixpanel.track("form-name"); break; case "form-phone": mixpanel.track("form-phone"); break; case "form-email": mixpanel.track("form-email"); break; case "form-message": mixpanel.track("form-message"); break; case "btn-submit": mixpanel.track("form-submit") } }, !1); document.querySelector(".works") && document.querySelector(".works").addEventListener("click", function (a) {
+      var b = []; if ("path" in Event.prototype) b = a.path; else {
+        a = a.target;
+        do b.push(a), a = a.parentElement; while ("A" !== a.nodeName)
+      } for (a = 0; a < b.length; a++)if ("listOutlink" === b[a].className) { mixpanel.track(b[a].dataset.work); break }
+    }, !1)
+}, !1);

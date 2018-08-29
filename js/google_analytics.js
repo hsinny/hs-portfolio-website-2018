@@ -1,200 +1,37 @@
-/*========================================================*/
-/* 頁面共用的事件追蹤
-/*========================================================*/
-var bodyEl = document.querySelector('body');
-bodyEl.addEventListener('click', function (e) {
-  var className = e.srcElement.className;
-  switch (className) {
-    case 'nav-link':                  // 追蹤 navi 點擊
-      gtag('event', '導覽列選單' , {   // 事件名稱
-        'event_category': '觀看其他頁面',  // 事件類別(似資料夾管理)
-        'event_label': '選單連結',
-        'value': 0
-      });
-      break;
-    case 'icon-github':               // 追蹤 footer 點擊
-      gtag('event', 'footer-link', {     
-        'event_category': '點擊連結',    
-        'event_label': 'github',
-        'value': 0
-      });
-      break;
-    case 'icon-codepen':
-      gtag('event', 'footer-link', {
-        'event_category': '點擊連結',
-        'event_label': 'codepen',
-        'value': 0
-      });
-      break;
-    case 'icon-mail':
-      gtag('event', 'footer-link', {
-        'event_category': '點擊連結',
-        'event_label': 'mail',
-        'value': 0
-      });
-      break;
+var bodyEl = document.querySelector("body");
+bodyEl.addEventListener("click", function (a) {
+  switch (a.srcElement.className) {
+    case "nav-link": gtag("event", "\u5c0e\u89bd\u5217\u9078\u55ae", { event_category: "\u89c0\u770b\u5176\u4ed6\u9801\u9762", event_label: "\u9078\u55ae\u9023\u7d50", value: 0 }); break; case "icon-github": gtag("event", "footer-link", { event_category: "\u9ede\u64ca\u9023\u7d50", event_label: "github", value: 0 }); break; case "icon-codepen": gtag("event", "footer-link", { event_category: "\u9ede\u64ca\u9023\u7d50", event_label: "codepen", value: 0 }); break;
+    case "icon-mail": gtag("event", "footer-link", { event_category: "\u9ede\u64ca\u9023\u7d50", event_label: "mail", value: 0 })
   }
-}, false);
-
-
-/*========================================================*/
-/* 追蹤 index works item 點擊
-/*========================================================*/
-if (document.querySelector('.work')) {
-  var indexWorks = document.querySelector('.work');
-  indexWorks.addEventListener('click', function (e) {
-    var classList = e.target.classList;
-    for (let i = 0; i < classList.length; i++) {
-      var className = classList[i];
-      switch (className) {
-        case 'work-list-item':
-          gtag('event', '首頁精選作品', {
-            'event_category': '觀看作品',
-            'event_label': '點擊圖片',
-            'value': 0
-          });
-          break;
-        case 'title':
-          gtag('event', '首頁精選作品', {
-            'event_category': '觀看作品',
-            'event_label': '標題',
-            'value': 0
-          });
-          break;
-        case 'subtitle':
-          gtag('event', '首頁精選作品', {
-            'event_category': '觀看作品',
-            'event_label': '副標題',
-            'value': 0
-          });
-          break;
-      }
+}, !1);
+if (document.querySelector(".work")) {
+  var indexWorks = document.querySelector(".work"); indexWorks.addEventListener("click", function (a) {
+    a = a.target.classList; for (var b = 0; b < a.length; b++)switch (a[b]) {
+      case "work-list-item": gtag("event", "\u9996\u9801\u7cbe\u9078\u4f5c\u54c1", { event_category: "\u89c0\u770b\u4f5c\u54c1", event_label: "\u9ede\u64ca\u5716\u7247", value: 0 }); break; case "title": gtag("event", "\u9996\u9801\u7cbe\u9078\u4f5c\u54c1", { event_category: "\u89c0\u770b\u4f5c\u54c1", event_label: "\u6a19\u984c", value: 0 });
+        break; case "subtitle": gtag("event", "\u9996\u9801\u7cbe\u9078\u4f5c\u54c1", { event_category: "\u89c0\u770b\u4f5c\u54c1", event_label: "\u526f\u6a19\u984c", value: 0 })
     }
-  }, false);
+  }, !1)
 }
-
-
-/*========================================================*/
-/* 追蹤 work detail outlink  點擊
-/*========================================================*/
-if (document.querySelector('.detail-header-linkGroup')) {
-  var workoutLink = document.querySelector('.detail-header-linkGroup');
-  workoutLink.addEventListener('click', function (e) {
-    var classList = e.target.classList;
-    for (let i = 0; i < classList.length; i++) {
-      var className = classList[i];
-      switch (className) {
-        case 'detail-header-link':
-          gtag('event', '作品明細頁', {
-            'event_category': '觀看作品',
-            'event_label': '站外連結',
-            'value': 0
-          });
-          break;
-        case 'icon-work-link':
-          gtag('event', '作品明細頁', {
-            'event_category': '觀看作品',
-            'event_label': '站外連結',
-            'value': 0
-          });
-          break;
-      }
+if (document.querySelector(".detail-header-linkGroup")) {
+  var workoutLink = document.querySelector(".detail-header-linkGroup"); workoutLink.addEventListener("click", function (a) {
+    a = a.target.classList; for (var b = 0; b < a.length; b++)switch (a[b]) {
+      case "detail-header-link": gtag("event", "\u4f5c\u54c1\u660e\u7d30\u9801", { event_category: "\u89c0\u770b\u4f5c\u54c1", event_label: "\u7ad9\u5916\u9023\u7d50", value: 0 }); break; case "icon-work-link": gtag("event", "\u4f5c\u54c1\u660e\u7d30\u9801", {
+        event_category: "\u89c0\u770b\u4f5c\u54c1",
+        event_label: "\u7ad9\u5916\u9023\u7d50", value: 0
+      })
     }
-  }, false);
+  }, !1)
 }
-
-
-/*========================================================*/
-/* 追蹤表單
-/*========================================================*/
-if (document.querySelector('form')) {
-  var form = document.querySelector('form');
-  form.addEventListener('click', function (e) {
-    var classList = e.target.classList;
-    for (let i = 0; i < classList.length; i++) {
-      var className = classList[i];
-      switch (className) {
-        case 'form-name':
-          gtag('event', '表單', {
-            'event_category': '填寫表單',
-            'event_label': '姓名',
-            'value': 10
-          });
-          break;
-        case 'form-phone':
-          gtag('event', '表單', {
-            'event_category': '填寫表單',
-            'event_label': '電話',
-            'value': 10
-          });
-          break;
-        case 'form-email':
-          gtag('event', '表單', {
-            'event_category': '填寫表單',
-            'event_label': '信箱',
-            'value': 10
-          });
-          break;
-        case 'form-message':
-          gtag('event', '表單', {
-            'event_category': '填寫表單',
-            'event_label': '留言',
-            'value': 10
-          });
-          break;
-        case 'btn-submit':
-          gtag('event', '表單', {
-            'event_category': '填寫表單',
-            'event_label': '送出表單',
-            'value': 30
-          });
-          break;
-      }
+if (document.querySelector("form")) {
+  var form = document.querySelector("form"); form.addEventListener("click", function (a) {
+    a = a.target.classList; for (var b = 0; b < a.length; b++)switch (a[b]) {
+      case "form-name": gtag("event", "\u8868\u55ae", { event_category: "\u586b\u5beb\u8868\u55ae", event_label: "\u59d3\u540d", value: 10 }); break; case "form-phone": gtag("event", "\u8868\u55ae", { event_category: "\u586b\u5beb\u8868\u55ae", event_label: "\u96fb\u8a71", value: 10 }); break; case "form-email": gtag("event", "\u8868\u55ae", {
+        event_category: "\u586b\u5beb\u8868\u55ae",
+        event_label: "\u4fe1\u7bb1", value: 10
+      }); break; case "form-message": gtag("event", "\u8868\u55ae", { event_category: "\u586b\u5beb\u8868\u55ae", event_label: "\u7559\u8a00", value: 10 }); break; case "btn-submit": gtag("event", "\u8868\u55ae", { event_category: "\u586b\u5beb\u8868\u55ae", event_label: "\u9001\u51fa\u8868\u55ae", value: 30 })
     }
-  }, false);
+  }, !1)
 }
-
-
-/*========================================================*/
-/* 追蹤 works list outlink 點擊
-/*========================================================*/
-if (document.querySelector('.works')) {
-  var worksListPage = document.querySelector('.works');
-  worksListPage.addEventListener('click', function (e) {
-    var targetPath = targetElPath(e, 'A');                   // 回傳一陣列
-    for (let i = 0; i < targetPath.length; i++) {
-      if (targetPath[i].className === 'listOutlink') {        // 樹狀上有外連結元件
-        var workName = targetPath[i].dataset.work;
-        gtag('event', '站外連結', {
-          'event_category': '觀看作品',
-          'event_label': workName,
-          'value': 10
-        });
-        break;
-      }
-    }
-  }, false);
-}
-
-
-/*===================================================================*/
-/* 儲存點擊元件往上層的樹狀節點
-/* MouseEvent.path
-/* safari 無效， chrome 支援
-/*===================================================================*/
-function targetElPath(mouseEvent, nodeName) {     //  參數 nodeName 可用可不用，不用的話統一往上追溯到 window 節點
-
-  var path = [];
-  // 如果不支援 MouseEvent.path 
-  if (!("path" in Event.prototype)) {
-
-    var currentElem = mouseEvent.target;
-    do {
-      path.push(currentElem);
-      currentElem = currentElem.parentElement;
-    } while (currentElem.nodeName !== nodeName);  // 到傳入的節點( nodeName )結束不往上儲存
-  } else {
-    var path = mouseEvent.path;                   // .path 此元件的樹狀路徑，為一陣列，往上追溯到 window 節點 
-  }
-  return path;
-}
+if (document.querySelector(".works")) { var worksListPage = document.querySelector(".works"); worksListPage.addEventListener("click", function (a) { a = targetElPath(a, "A"); for (var b = 0; b < a.length; b++)if ("listOutlink" === a[b].className) { gtag("event", "\u7ad9\u5916\u9023\u7d50", { event_category: "\u89c0\u770b\u4f5c\u54c1", event_label: a[b].dataset.work, value: 10 }); break } }, !1) }
+function targetElPath(a, b) { var d = []; if ("path" in Event.prototype) d = a.path; else { var c = a.target; do d.push(c), c = c.parentElement; while (c.nodeName !== b) } return d };
