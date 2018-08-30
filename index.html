@@ -24,10 +24,25 @@
   <link rel="stylesheet" href="css/aos.min.css">
   <link rel="stylesheet" href="css/style-all.css">
   <!-- Mixpanel -->
-  <script async src="js/mixpanel.js"></script>
-  <script>
+  <script type="text/javascript">
+    (function (c, a) {
+      if (!a.__SV) {
+        var b = window; try { var n, k, l = b.location, g = l.hash; var d = function (a, b) { return (n = a.match(RegExp(b + "=([^&]*)"))) ? n[1] : null }; g && d(g, "state") && (k = JSON.parse(decodeURIComponent(d(g, "state"))), "mpeditor" === k.action && (b.sessionStorage.setItem("_mpcehash", g), history.replaceState(k.desiredHash || "", c.title, l.pathname + l.search))) } catch (p) { } var m, h; window.mixpanel = a; a._i = []; a.init = function (b, c, f) {
+          function d(a, b) {
+            var c = b.split("."); 2 == c.length && (a = a[c[0]], b = c[1]); a[b] = function () {
+              a.push([b].concat(Array.prototype.slice.call(arguments,
+                0)))
+            }
+          } var e = a; "undefined" !== typeof f ? e = a[f] = [] : f = "mixpanel"; e.people = e.people || []; e.toString = function (a) { var b = "mixpanel"; "mixpanel" !== f && (b += "." + f); a || (b += " (stub)"); return b }; e.people.toString = function () { return e.toString(1) + ".people (stub)" }; m = "disable time_event track track_pageview track_links track_forms register register_once alias unregister identify name_tag set_config reset opt_in_tracking opt_out_tracking has_opted_in_tracking has_opted_out_tracking clear_opt_in_out_tracking people.set people.set_once people.unset people.increment people.append people.union people.track_charge people.clear_charges people.delete_user".split(" ");
+          for (h = 0; h < m.length; h++)d(e, m[h]); a._i.push([b, c, f])
+        }; a.__SV = 1.2; b = c.createElement("script"); b.type = "text/javascript"; b.async = !0; b.src = "undefined" !== typeof MIXPANEL_CUSTOM_LIB_URL ? MIXPANEL_CUSTOM_LIB_URL : "file:" === c.location.protocol && "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js".match(/^\/\//) ? "https://cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js" : "//cdn4.mxpnl.com/libs/mixpanel-2-latest.min.js"; d = c.getElementsByTagName("script")[0]; d.parentNode.insertBefore(b, d)
+      }
+    })(document, window.mixpanel || []);
+    mixpanel.init("68a73b619e0a0a6c4fc230b9ebf9d0ff");
+    // Prage Track
     mixpanel.track("pageView", { "Page": "Index" });
   </script>
+  <script async src="js/mixpanel.js"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-120216391-2"></script>
   <script>
@@ -88,7 +103,7 @@
             <h3 class="section-title-cn">前端開發</h3>
           </div>
         </div>
-         <div class="row no-gutters">
+         <div class="row no-gutters position-relative">
           <div class="col-12">
             <!-- 4 Works -->
             <ul class="work">

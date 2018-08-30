@@ -6,7 +6,7 @@ $(document).ready(function () {
       c.eq(2).addClass("active")
     }); b.eq(3).hover(function () { c.siblings().removeClass("active"); c.eq(3).addClass("active") })
   }(); $(window).on("load resize", function () {
-    992 <= window.innerWidth ? b.each(function () { var a = window.innerWidth / 4; console.log(window.innerWidth); console.log($(this)); $(this).css({ height: a }); $(".work .work-list").css({ height: 2 * a }); $(".workImg").css({ height: 2 * a }) }) : b.each(function () {
+    992 <= window.innerWidth ? b.each(function () { var a = window.innerWidth / 4; $(this).css({ height: a }); $(".work .work-list").css({ height: 2 * a }); $(".workImg").css({ height: 2 * a }) }) : b.each(function () {
       var a = window.innerWidth / 2; $(this).css({ height: a }); $(".work .work-list").css({ height: a }); $(".workImg").css({
         height: 2 *
           a
